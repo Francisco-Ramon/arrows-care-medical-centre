@@ -34,7 +34,7 @@ export const hospital: HospitalContent = {
       name: "Mr. Augustine Kinyua",
       role: "Chief Executive Officer (CEO)",
       photo: {
-        src: "/images/doctors/dr-ceo.jpg",
+        src: "/images/doctors/dr-ceo-v2.jpg",
         alt: "Mr. Augustine Kinyua - Chief Executive Officer",
         width: 400,
         height: 400,
@@ -44,7 +44,7 @@ export const hospital: HospitalContent = {
       name: "Dr Glory",
       role: "Head of Clinical Services & Medical Lead",
       photo: {
-        src: "/images/doctors/dr-glory.jpg",
+        src: "/images/doctors/dr-glory-v2.jpg",
         alt: "Dr Glory - Head of Clinical Services",
         width: 400,
         height: 400,
@@ -54,7 +54,7 @@ export const hospital: HospitalContent = {
       name: "Dr Yusuf Halil",
       role: "Head of Maternal & Reproductive Health (Obs & Gyn)",
       photo: {
-        src: "/images/doctors/dr-yusuf.jpg",
+        src: "/images/doctors/dr-yusuf-v2.jpg",
         alt: "Dr Yusuf Halil - Head of Maternal & Reproductive Health",
         width: 400,
         height: 400,
@@ -64,7 +64,7 @@ export const hospital: HospitalContent = {
       name: "Dr Mariam",
       role: "Head of Child Health & Immunization (MCH/ANC)",
       photo: {
-        src: "/images/doctors/dr-mariam.jpg",
+        src: "/images/doctors/dr-mariam-v2.jpg",
         alt: "Dr Mariam - Head of Child Health",
         width: 1200,
         height: 1200,
@@ -94,7 +94,7 @@ export const hospital: HospitalContent = {
       ],
       guidance: "Walk-ins are welcomed throughout the day. Please present your identification and previous medical records upon registration.",
       image: {
-        src: "/images/doctor-consultation.jpg",
+        src: "/images/doctor-consultation-v2.jpg",
         alt: "Out-patient clinical consultation with doctor and diagnostic tools",
         width: 1200,
         height: 800,
@@ -120,13 +120,13 @@ export const hospital: HospitalContent = {
       ],
       guidance: "Visiting hours are structured to encourage healing and patient rest. Designated attendants can be accommodated as per hospital policy.",
       image: {
-        src: "/images/inpatient-ward.jpg",
+        src: "/images/inpatient-ward-v2.jpg",
         alt: "Modern in-patient hospital ward with multi-parameter patient monitor and clinical bed",
         width: 1200,
         height: 800,
       },
       bannerImage: {
-        src: "/images/icu-monitor.jpg",
+        src: "/images/inpatient-ward-v2.jpg",
         alt: "High-tech patient vitals monitor in hospital ward",
         width: 1600,
         height: 900,
@@ -153,13 +153,13 @@ export const hospital: HospitalContent = {
       ],
       guidance: "Please carry your Mother-Baby Health Booklet (clinic book) during all MCH/ANC clinic visits.",
       image: {
-        src: "/images/maternity-infant.jpg",
+        src: "/images/maternity-infant-v2.jpg",
         alt: "Maternal and child healthcare clinic with modern newborn care equipment",
         width: 1200,
         height: 800,
       },
       bannerImage: {
-        src: "/images/pediatrician-child.jpg",
+        src: "/images/pediatrician-child-v2.jpg",
         alt: "Pediatrician caring for infant in clinical room",
         width: 1200,
         height: 800,
@@ -186,7 +186,7 @@ export const hospital: HospitalContent = {
       ],
       guidance: "Consultations are strictly confidential. Our trained healthcare providers offer individualized counseling to match your family goals.",
       image: {
-        src: "/images/clinic-care.jpg",
+        src: "/images/doctor-consultation-v2.jpg",
         alt: "Family planning and reproductive healthcare consultation",
         width: 1200,
         height: 800,
@@ -212,13 +212,13 @@ export const hospital: HospitalContent = {
       ],
       guidance: "Our maternity wing is operational 24 hours a day, 7 days a week. Expectant mothers are encouraged to register their birth plan in advance.",
       image: {
-        src: "/images/maternity-infant.jpg",
+        src: "/images/maternity-infant-v2.jpg",
         alt: "Equipped hospital maternity delivery suite and newborn nursery",
         width: 1200,
         height: 800,
       },
       bannerImage: {
-        src: "/images/nurse-patient.jpg",
+        src: "/images/maternity-infant-v2.jpg",
         alt: "Compassionate maternal care in clinical suite",
         width: 1200,
         height: 800,
@@ -245,7 +245,7 @@ export const hospital: HospitalContent = {
       ],
       guidance: "For pelvic and early pregnancy scans, a comfortably full bladder may be requested. For upper abdominal scans, fasting for 6-8 hours is recommended.",
       image: {
-        src: "/images/ultrasound-machine.jpg",
+        src: "/images/ultrasound-machine-v2.jpg",
         alt: "Diagnostic ultrasound scanning machine with high-definition digital display",
         width: 1200,
         height: 800,
@@ -273,13 +273,13 @@ export const hospital: HospitalContent = {
       ],
       guidance: "Certain tests (such as lipid profiles and fasting glucose) require 8-12 hours of overnight fasting. Confirm sample collection instructions upon arrival.",
       image: {
-        src: "/images/lab-scientist.jpg",
+        src: "/images/lab-scientist-v2.jpg",
         alt: "Medical laboratory scientist operating automated diagnostic analyzers",
         width: 1200,
         height: 800,
       },
       bannerImage: {
-        src: "/images/medical-lab.jpg",
+        src: "/images/lab-scientist-v2.jpg",
         alt: "Clinical pathology testing equipment and diagnostics",
         width: 1200,
         height: 800,
@@ -325,7 +325,7 @@ export const hospital: HospitalContent = {
       ],
       guidance: "We recommend initiating antenatal visits as early in pregnancy as possible. Four to eight visits are recommended for standard antenatal care.",
       image: {
-        src: "/images/nurse-patient.jpg",
+        src: "/images/maternity-infant-v2.jpg",
         alt: "Antenatal clinical check-up with maternal nurse and diagnostic tools",
         width: 1200,
         height: 800,
@@ -388,7 +388,7 @@ export const hospital: HospitalContent = {
       specialty: "Hospital Administration & Strategic Operations",
       biography: "Leads Arrows Care Medical Centre with a commitment to accessible, patient-centred healthcare and modern clinical facilities.",
       photo: {
-        src: "/images/doctors/dr-ceo.jpg",
+        src: "/images/doctors/dr-ceo-v2.jpg",
         alt: "Mr. Augustine Kinyua - Chief Executive Officer",
         width: 1200,
         height: 1200,
@@ -403,7 +403,7 @@ export const hospital: HospitalContent = {
       specialty: "Out-Patient & In-Patient Clinical Governance",
       biography: "Oversees general outpatient evaluations, inpatient ward rounds, clinical quality assurance, and compassionate patient care.",
       photo: {
-        src: "/images/doctors/dr-glory.jpg",
+        src: "/images/doctors/dr-glory-v2.jpg",
         alt: "Dr Glory - Head of Clinical Services",
         width: 1200,
         height: 1200,
@@ -418,7 +418,7 @@ export const hospital: HospitalContent = {
       specialty: "Maternity, Antenatal Care & Family Planning",
       biography: "Dedicated obstetrician providing expert care in pregnancy monitoring, normal & assisted deliveries, antenatal clinics, and family planning.",
       photo: {
-        src: "/images/doctors/dr-yusuf.jpg",
+        src: "/images/doctors/dr-yusuf-v2.jpg",
         alt: "Dr Yusuf Halil - Maternal Health Lead",
         width: 1200,
         height: 1200,
@@ -433,7 +433,7 @@ export const hospital: HospitalContent = {
       specialty: "MCH/ANC, Child Growth & Immunization",
       biography: "Compassionate paediatrician managing maternal and child health clinics, newborn assessments, infant wellness, and national immunizations.",
       photo: {
-        src: "/images/doctors/dr-mariam.jpg",
+        src: "/images/doctors/dr-mariam-v2.jpg",
         alt: "Dr Mariam - Paediatrician & Child Health",
         width: 1200,
         height: 1200,
@@ -448,7 +448,7 @@ export const hospital: HospitalContent = {
       specialty: "Ultrasound (Obstetric, Pelvic & Abdominal Sonography)",
       biography: "Performs high-resolution digital ultrasound scans providing detailed sonographic reports for maternal, pelvic, and organ evaluations.",
       photo: {
-        src: "/images/doctors/dr-sonographer.jpg",
+        src: "/images/doctors/dr-sonographer-v2.jpg",
         alt: "Diagnostic Ultrasound Specialist",
         width: 1200,
         height: 1200,
@@ -463,7 +463,7 @@ export const hospital: HospitalContent = {
       specialty: "Laboratory Diagnostics (Hematology, Biochemistry & Serology)",
       biography: "Oversees diagnostic pathology, automated blood analysis, quality controls, and rapid clinical diagnostic testing.",
       photo: {
-        src: "/images/doctors/dr-lab.jpg",
+        src: "/images/doctors/dr-lab-v2.jpg",
         alt: "Medical Laboratory Technologist",
         width: 1200,
         height: 1200,

@@ -12,37 +12,37 @@ interface Slide {
 
 const SLIDES: Slide[] = [
   {
-    src: "/images/doctor-consultation.jpg",
+    src: "/images/doctor-consultation-v2.jpg",
     alt: "Kenyan physician providing compassionate outpatient consultation to patient",
     caption: "Compassionate Out-Patient Clinical Care",
     animationClass: "animate-kenburns-1",
   },
   {
-    src: "/images/inpatient-ward.jpg",
+    src: "/images/inpatient-ward-v2.jpg",
     alt: "Modern in-patient clinical ward with bedside vitals monitor and caring nurse",
     caption: "24/7 Monitored In-Patient Admission",
     animationClass: "animate-kenburns-2",
   },
   {
-    src: "/images/maternity-infant.jpg",
+    src: "/images/maternity-infant-v2.jpg",
     alt: "Safe hospital maternity delivery suite with caring midwife and mother",
     caption: "Safe Maternity & Dedicated Mother-Baby Care",
     animationClass: "animate-kenburns-3",
   },
   {
-    src: "/images/ultrasound-machine.jpg",
+    src: "/images/ultrasound-machine-v2.jpg",
     alt: "Clinical sonographer operating color Doppler ultrasound machine",
     caption: "High-Resolution Diagnostic Ultrasound Suite",
     animationClass: "animate-kenburns-1",
   },
   {
-    src: "/images/lab-scientist.jpg",
+    src: "/images/lab-scientist-v2.jpg",
     alt: "Medical laboratory scientist operating automated blood analyzer and microscope",
     caption: "State-of-the-Art Diagnostic Medical Laboratory",
     animationClass: "animate-kenburns-2",
   },
   {
-    src: "/images/pediatrician-child.jpg",
+    src: "/images/pediatrician-child-v2.jpg",
     alt: "Pediatrician examining infant in maternal and child health clinic",
     caption: "Maternal & Child Health (MCH/ANC)",
     animationClass: "animate-kenburns-3",

@@ -50,7 +50,7 @@ export default async function ServiceDetailPage({
   const otherServices = allServices.filter((s) => s.slug !== service.slug);
 
   // Fallback hero background image if bannerImage is not set
-  const heroBg = service.bannerImage?.src || service.image?.src || "/images/inpatient-ward.jpg";
+  const heroBg = service.bannerImage?.src || service.image?.src || "/images/inpatient-ward-v2.jpg";
 
   return (
     <>

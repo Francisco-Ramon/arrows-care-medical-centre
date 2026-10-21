@@ -202,7 +202,7 @@ export default async function HomePage() {
             {/* Right Diagnostic Image with Solomotion Hover */}
             <div className="group relative overflow-hidden rounded-3xl shadow-lift lg:col-span-6 min-h-[380px] lg:min-h-[440px] bg-brand-950">
               <Image
-                src="/images/lab-scientist.jpg"
+                src="/images/lab-scientist-v2.jpg"
                 alt="Medical Laboratory Scientist operating clinical diagnostic analyzer at ACMC"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -238,7 +238,7 @@ export default async function HomePage() {
             {/* Left In-Patient & Clinical Care Photo with Solomotion Hover */}
             <div className="group relative overflow-hidden rounded-3xl shadow-lift lg:col-span-6 min-h-[380px] lg:min-h-[440px] bg-brand-950">
               <Image
-                src="/images/inpatient-ward.jpg"
+                src="/images/inpatient-ward-v2.jpg"
                 alt="Modern in-patient hospital ward with multi-parameter cardiac monitor and clinical bed"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

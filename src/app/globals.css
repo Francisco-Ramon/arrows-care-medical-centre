@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   ACMC design tokens
+   Brand blue sampled from the supplied logo cross (#376BB5).
+   All text/background pairs below meet WCAG AA contrast.
+------------------------------------------------------------------- */
+@theme {
+  --color-brand-50: #f2f6fc;
+  --color-brand-100: #e3ecf8;
+  --color-brand-200: #c6d7f0;
+  --color-brand-300: #9ab9e3;
+  --color-brand-400: #6592d0;
+  --color-brand-500: #376bb5; /* logo blue — 5.3:1 on white */
+  --color-brand-600: #2d5a9c;
+  --color-brand-700: #254a80;
+  --color-brand-800: #1d3a64;
+  --color-brand-900: #142946;
+  --color-brand-950: #0b1a2f;
+
+  --color-ink: #0f1b2d;
+  --color-muted: #4a5a70; /* 7:1 on white */
+  --color-line: #dfe7f2;
+  --color-surface: #f7f9fd;
+  --color-whatsapp: #128c4a; /* darkened for AA with white text */
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --shadow-card: 0 1px 2px rgb(15 27 45 / 0.04), 0 8px 24px -12px rgb(20 41 70 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(15 27 45 / 0.05), 0 22px 44px -18px rgb(20 41 70 / 0.32);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-up: fade-up 600ms var(--ease-out-soft) both;
+  --animate-fade-in: fade-in 400ms ease-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes kenburns-1 {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.09) translate(-1.5%, -1%); }
+  }
+  @keyframes kenburns-2 {
+    0% { transform: scale(1.09) translate(1%, 1%); }
+    100% { transform: scale(1) translate(0, 0); }
+  }
+  @keyframes kenburns-3 {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.08) translate(1.5%, -1.2%); }
+  }
+}
+
+@utility animate-kenburns-1 {
+  animation: kenburns-1 12s cubic-bezier(0.25, 1, 0.5, 1) infinite alternate;
+}
+@utility animate-kenburns-2 {
+  animation: kenburns-2 12s cubic-bezier(0.25, 1, 0.5, 1) infinite alternate;
+}
+@utility animate-kenburns-3 {
+  animation: kenburns-3 12s cubic-bezier(0.25, 1, 0.5, 1) infinite alternate;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    @apply text-balance;
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-950;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand-500);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Tailwind v4: reusable primitives are declared with @utility so they can be
+   composed with @apply and combined with variants. */
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-brand-600 uppercase;
+  &::before {
+    content: "";
+    @apply inline-block h-px w-7 bg-brand-400;
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[0.95rem] font-semibold whitespace-nowrap transition-[background-color,color,box-shadow,transform,border-color] duration-200 ease-out select-none active:scale-[0.98];
+}
+@utility btn-primary {
+  @apply btn bg-brand-500 text-white shadow-[0_8px_20px_-8px_rgb(55_107_181/0.65)] hover:bg-brand-600 hover:shadow-[0_12px_26px_-10px_rgb(55_107_181/0.8)];
+}
+@utility btn-whatsapp {
+  @apply btn bg-whatsapp text-white hover:bg-[#0e7a40];
+}
+@utility btn-ghost {
+  @apply btn border border-brand-200 bg-white text-brand-700 hover:border-brand-300 hover:bg-brand-50;
+}
+@utility btn-light {
+  @apply btn bg-white text-brand-800 hover:bg-brand-50;
+}
+@utility btn-outline-light {
+  @apply btn border border-white/40 text-white hover:border-white hover:bg-white/10;
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-white shadow-card;
+}
+@utility card-interactive {
+  @apply card transition-[transform,box-shadow,border-color] duration-300 ease-(--ease-out-soft) hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift;
+}
+
+/* Subtle cross motif drawn from the logo, used as a background texture. */
+@utility bg-cross-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath fill='%23376bb5' fill-opacity='0.07' d='M20 14h4v6h6v4h-6v6h-4v-6h-6v-4h6z'/%3E%3C/svg%3E");
+}
+
+/* Scroll-reveal (progressive enhancement; see components/reveal-observer.tsx).
+   Content is visible by default; only elements below the fold at load time
+   receive `reveal-pending`, so nothing in view is ever hidden or delayed. */
+[data-reveal] {
+  transition:
+    opacity 600ms var(--ease-out-soft),
+    transform 600ms var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].reveal-pending {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

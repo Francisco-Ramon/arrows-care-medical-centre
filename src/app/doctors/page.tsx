@@ -28,8 +28,8 @@ export default async function DoctorsPage() {
         <div className="absolute inset-0 z-0">
           <div className="relative h-full w-full animate-kenburns-1">
             <Image
-              src="/images/doctor-consultation-v2.jpg"
-              alt="Clinical corridor and medical specialists at Arrows Care Medical Centre"
+              src="/images/clinical-diagnostic-suite.jpg"
+              alt="Clinical consultation suite and medical specialists at Arrows Care Medical Centre"
               fill
               priority
               sizes="100vw"

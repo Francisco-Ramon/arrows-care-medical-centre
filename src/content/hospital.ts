@@ -99,6 +99,12 @@ export const hospital: HospitalContent = {
         width: 1200,
         height: 800,
       },
+      bannerImage: {
+        src: "/images/clinical-diagnostic-suite.jpg",
+        alt: "Clinical diagnostic consultation room and examination suite",
+        width: 1400,
+        height: 927,
+      },
       equipment: [
         "Digital Multi-parameter Vitals Station",
         "Diagnostic Otoscope & Ophthalmoscope Suite",
@@ -126,10 +132,10 @@ export const hospital: HospitalContent = {
         height: 800,
       },
       bannerImage: {
-        src: "/images/inpatient-ward-v2.jpg",
-        alt: "High-tech patient vitals monitor in hospital ward",
-        width: 1600,
-        height: 900,
+        src: "/images/patient-vitals-monitor.jpg",
+        alt: "High-tech multi-parameter patient vitals monitor in hospital ward",
+        width: 1400,
+        height: 933,
       },
       equipment: [
         "Multi-parameter Bedside Patient Monitors (ECG, SpO2, NIBP, Temp)",
@@ -153,16 +159,16 @@ export const hospital: HospitalContent = {
       ],
       guidance: "Please carry your Mother-Baby Health Booklet (clinic book) during all MCH/ANC clinic visits.",
       image: {
-        src: "/images/maternity-infant-v2.jpg",
-        alt: "Maternal and child healthcare clinic with modern newborn care equipment",
+        src: "/images/pediatrician-child-v2.jpg",
+        alt: "Maternal and child healthcare clinic with pediatrician caring for infant",
         width: 1200,
         height: 800,
       },
       bannerImage: {
-        src: "/images/pediatrician-child-v2.jpg",
-        alt: "Pediatrician caring for infant in clinical room",
-        width: 1200,
-        height: 800,
+        src: "/images/clinical-diagnostic-suite.jpg",
+        alt: "Maternal and child healthcare examination suite",
+        width: 1400,
+        height: 927,
       },
       equipment: [
         "Digital Fetal Heart Sound Doppler",
@@ -186,8 +192,14 @@ export const hospital: HospitalContent = {
       ],
       guidance: "Consultations are strictly confidential. Our trained healthcare providers offer individualized counseling to match your family goals.",
       image: {
+        src: "/images/clinical-diagnostic-suite.jpg",
+        alt: "Private clinical counseling suite and specialized examination room",
+        width: 1400,
+        height: 927,
+      },
+      bannerImage: {
         src: "/images/doctor-consultation-v2.jpg",
-        alt: "Family planning and reproductive healthcare consultation",
+        alt: "Family planning consultation with clinical provider",
         width: 1200,
         height: 800,
       },
@@ -218,10 +230,10 @@ export const hospital: HospitalContent = {
         height: 800,
       },
       bannerImage: {
-        src: "/images/maternity-infant-v2.jpg",
-        alt: "Compassionate maternal care in clinical suite",
-        width: 1200,
-        height: 800,
+        src: "/images/hospital-ward-bed.jpg",
+        alt: "Maternity obstetric hospital bed and delivery facilities",
+        width: 1400,
+        height: 927,
       },
       equipment: [
         "Multi-functional Obstetric Delivery Bed",
@@ -246,9 +258,15 @@ export const hospital: HospitalContent = {
       guidance: "For pelvic and early pregnancy scans, a comfortably full bladder may be requested. For upper abdominal scans, fasting for 6-8 hours is recommended.",
       image: {
         src: "/images/ultrasound-machine-v2.jpg",
-        alt: "Diagnostic ultrasound scanning machine with high-definition digital display",
+        alt: "Clinical sonographer operating color Doppler ultrasound machine",
         width: 1200,
         height: 800,
+      },
+      bannerImage: {
+        src: "/images/ultrasound-scanner-console.jpg",
+        alt: "Digital ultrasound scanner console with high-definition sonogram display",
+        width: 1400,
+        height: 933,
       },
       equipment: [
         "Digital Color Doppler Ultrasound Scanner with HD Display",
@@ -279,10 +297,10 @@ export const hospital: HospitalContent = {
         height: 800,
       },
       bannerImage: {
-        src: "/images/lab-scientist-v2.jpg",
-        alt: "Clinical pathology testing equipment and diagnostics",
-        width: 1200,
-        height: 800,
+        src: "/images/laboratory-microscope-bench.jpg",
+        alt: "High-power clinical microscope and pathology laboratory bench",
+        width: 1400,
+        height: 788,
       },
       equipment: [
         "Automated 3-Part Differential Hematology Analyzer",
@@ -325,10 +343,16 @@ export const hospital: HospitalContent = {
       ],
       guidance: "We recommend initiating antenatal visits as early in pregnancy as possible. Four to eight visits are recommended for standard antenatal care.",
       image: {
-        src: "/images/maternity-infant-v2.jpg",
-        alt: "Antenatal clinical check-up with maternal nurse and diagnostic tools",
-        width: 1200,
-        height: 800,
+        src: "/images/ultrasound-scanner-console.jpg",
+        alt: "Antenatal diagnostic fetal ultrasound scan machine",
+        width: 1400,
+        height: 933,
+      },
+      bannerImage: {
+        src: "/images/clinical-diagnostic-suite.jpg",
+        alt: "Antenatal maternal clinical examination room",
+        width: 1400,
+        height: 927,
       },
       equipment: [
         "Handheld Acoustic Fetal Stethoscope & Digital Doppler",

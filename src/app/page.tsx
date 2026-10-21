@@ -202,8 +202,8 @@ export default async function HomePage() {
             {/* Right Diagnostic Image with Solomotion Hover */}
             <div className="group relative overflow-hidden rounded-3xl shadow-lift lg:col-span-6 min-h-[380px] lg:min-h-[440px] bg-brand-950">
               <Image
-                src="/images/lab-scientist-v2.jpg"
-                alt="Medical Laboratory Scientist operating clinical diagnostic analyzer at ACMC"
+                src="/images/laboratory-microscope-bench.jpg"
+                alt="Clinical diagnostic microscope and pathological analysis equipment at ACMC"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
@@ -230,7 +230,7 @@ export default async function HomePage() {
       </section>
 
       {/* -------------------------------------------------------------
-          4. "Why Choose Us" Split Section: Real In-Patient Ward
+          4. "Why Choose Us" Split Section: Hospital Patient Monitor
       -------------------------------------------------------------- */}
       <section className="border-t border-line bg-surface py-20 lg:py-28" data-reveal>
         <div className="container-page">
@@ -238,8 +238,8 @@ export default async function HomePage() {
             {/* Left In-Patient & Clinical Care Photo with Solomotion Hover */}
             <div className="group relative overflow-hidden rounded-3xl shadow-lift lg:col-span-6 min-h-[380px] lg:min-h-[440px] bg-brand-950">
               <Image
-                src="/images/inpatient-ward-v2.jpg"
-                alt="Modern in-patient hospital ward with multi-parameter cardiac monitor and clinical bed"
+                src="/images/patient-vitals-monitor.jpg"
+                alt="Multi-parameter patient monitor showing real-time ECG waveforms and vital signs"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
@@ -248,14 +248,14 @@ export default async function HomePage() {
               <div className="absolute bottom-6 left-6 right-6 rounded-2xl bg-white/95 p-5 shadow-lg backdrop-blur-md border border-line">
                 <div className="flex items-center gap-3">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
-                    <Icon name="bed" size={22} />
+                    <Icon name="activity" size={22} />
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-ink">
-                      24/7 Monitored In-Patient Ward
+                      24/7 Multi-Parameter Vitals Monitoring
                     </h3>
                     <p className="text-xs text-muted">
-                      Multi-parameter Vitals Monitoring, Bedside Nursing & Emergency Care
+                      Continuous ECG, Oxygen Saturation, Blood Pressure & Patient Telemetry
                     </p>
                   </div>
                 </div>

@@ -26,8 +26,8 @@ export default async function ServicesPage() {
         <div className="absolute inset-0 z-0">
           <div className="relative h-full w-full animate-kenburns-1">
             <Image
-              src="/images/doctor-consultation-v2.jpg"
-              alt="Medical professionals collaborating at Arrows Care Medical Centre"
+              src="/images/ultrasound-scanner-console.jpg"
+              alt="State-of-the-art diagnostic clinical equipment at Arrows Care Medical Centre"
               fill
               priority
               sizes="100vw"

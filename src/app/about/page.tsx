@@ -27,8 +27,8 @@ export default async function AboutPage() {
         <div className="absolute inset-0 z-0">
           <div className="relative h-full w-full animate-kenburns-1">
             <Image
-              src="/images/doctor-consultation-v2.jpg"
-              alt="Healthcare professionals at Arrows Care Medical Centre"
+              src="/images/hospital-ward-bed.jpg"
+              alt="Modern healthcare facilities and clinical wards at Arrows Care Medical Centre"
               fill
               priority
               sizes="100vw"

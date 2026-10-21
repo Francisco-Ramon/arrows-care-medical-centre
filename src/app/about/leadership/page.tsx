@@ -26,8 +26,8 @@ export default async function LeadershipPage() {
         <div className="absolute inset-0 z-0">
           <div className="relative h-full w-full animate-kenburns-1">
             <Image
-              src="/images/doctor-consultation-v2.jpg"
-              alt="Healthcare leadership at Arrows Care Medical Centre"
+              src="/images/hospital-facility.jpg"
+              alt="Executive governance and healthcare leadership at Arrows Care Medical Centre"
               fill
               priority
               sizes="100vw"

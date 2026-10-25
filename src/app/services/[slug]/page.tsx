@@ -131,18 +131,18 @@ export default async function ServiceDetailPage({
                 </Link>
               </li>
               <li aria-hidden className="text-white/50">&gt;</li>
-              <li className="font-semibold text-emerald-400" aria-current="page">
+              <li className="font-semibold text-sky-300" aria-current="page">
                 {service.name}
               </li>
             </ol>
           </nav>
 
-          {/* Circular Emerald Icon + Uppercase Pill Badge */}
+          {/* Circular Blue Icon + Uppercase Pill Badge */}
           <div className="mt-4 flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-500 text-white shadow-md">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1877f2] text-white shadow-md">
               <Icon name={service.icon as IconName} size={18} />
             </div>
-            <span className="inline-flex items-center rounded-full bg-emerald-600/85 px-3.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+            <span className="inline-flex items-center rounded-full bg-[#1877f2]/85 px-3.5 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
               {service.name}
             </span>
           </div>
@@ -162,7 +162,7 @@ export default async function ServiceDetailPage({
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href={tel}
-              className="inline-flex min-h-10 items-center gap-2 rounded-full bg-emerald-500 px-5 py-2 text-xs font-bold text-white shadow-md hover:bg-emerald-600 transition-colors"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#1877f2] px-5 py-2 text-xs font-bold text-white shadow-md hover:bg-[#1464d0] transition-colors"
             >
               <Icon name="phone" size={14} />
               <span>Call Hospital</span>
@@ -172,7 +172,7 @@ export default async function ServiceDetailPage({
                 href={wa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-emerald-400 bg-emerald-950/40 px-5 py-2 text-xs font-bold text-emerald-300 backdrop-blur-sm hover:bg-emerald-500 hover:text-white transition-colors"
+                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-sky-400/60 bg-sky-950/40 px-5 py-2 text-xs font-bold text-sky-200 backdrop-blur-sm hover:bg-[#1877f2] hover:text-white transition-colors"
               >
                 <Icon name="chat" size={14} />
                 <span>WhatsApp Enquiry</span>
@@ -196,10 +196,10 @@ export default async function ServiceDetailPage({
         <div className="container-page">
           {/* Centered Section Header */}
           <div className="mx-auto max-w-2xl text-center">
-            <div className="inline-flex items-center justify-center gap-2.5 text-xs font-bold uppercase tracking-widest text-emerald-600">
-              <span className="h-0.5 w-6 bg-emerald-500" />
+            <div className="inline-flex items-center justify-center gap-2.5 text-xs font-bold uppercase tracking-widest text-[#1877f2]">
+              <span className="h-0.5 w-6 bg-[#1877f2]" />
               <span>OUR SERVICES</span>
-              <span className="h-0.5 w-6 bg-emerald-500" />
+              <span className="h-0.5 w-6 bg-[#1877f2]" />
             </div>
             <h2 className="mt-2 font-display text-2xl font-bold text-[#0f2942] sm:text-3xl">
               {service.name} Services Classification
@@ -214,11 +214,11 @@ export default async function ServiceDetailPage({
             {classificationCards.map((item) => {
               const cardInner = (
                 <>
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 border border-emerald-100 transition-colors group-hover:bg-emerald-500 group-hover:text-white">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#e8f2ff] text-[#1877f2] border border-blue-100 transition-colors group-hover:bg-[#1877f2] group-hover:text-white">
                     <Icon name={item.icon as IconName} size={22} />
                   </div>
                   <div>
-                    <h3 className="font-display text-sm font-bold text-[#0f2942] group-hover:text-emerald-600 transition-colors sm:text-base">
+                    <h3 className="font-display text-sm font-bold text-[#0f2942] group-hover:text-[#1877f2] transition-colors sm:text-base">
                       {item.title}
                     </h3>
                     <p className="mt-1 text-xs leading-relaxed text-slate-600">
@@ -232,14 +232,14 @@ export default async function ServiceDetailPage({
                 <Link
                   key={item.title}
                   href={item.link}
-                  className="group flex items-start gap-4 rounded-2xl border border-line/80 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+                  className="group flex items-start gap-4 rounded-2xl border border-line/80 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
                 >
                   {cardInner}
                 </Link>
               ) : (
                 <div
                   key={item.title}
-                  className="group flex items-start gap-4 rounded-2xl border border-line/80 bg-white p-5 shadow-sm transition-all duration-200 hover:border-emerald-300 hover:shadow-md"
+                  className="group flex items-start gap-4 rounded-2xl border border-line/80 bg-white p-5 shadow-sm transition-all duration-200 hover:border-blue-300 hover:shadow-md"
                 >
                   {cardInner}
                 </div>
@@ -258,8 +258,8 @@ export default async function ServiceDetailPage({
             {/* Left 8 Columns: Side-by-Side Department Overview Card */}
             <div className="lg:col-span-8 space-y-8">
               <div className="rounded-2xl border border-line/80 bg-white p-6 shadow-sm sm:p-8">
-                <div className="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-widest text-emerald-600">
-                  <span className="h-0.5 w-5 bg-emerald-500" />
+                <div className="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-widest text-[#1877f2]">
+                  <span className="h-0.5 w-5 bg-[#1877f2]" />
                   <span>DEPARTMENT OVERVIEW</span>
                 </div>
                 <h2 className="mt-1 font-display text-2xl font-bold text-[#0f2942] sm:text-3xl">
@@ -282,7 +282,7 @@ export default async function ServiceDetailPage({
                     </div>
                   )}
 
-                  {/* Right Description + Green Checkmark Bullets */}
+                  {/* Right Description + Blue Checkmark Bullets */}
                   <div className={service.image ? "md:col-span-6" : "md:col-span-12"}>
                     <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">
                       {service.description}
@@ -299,7 +299,7 @@ export default async function ServiceDetailPage({
                               key={item}
                               className="flex items-center gap-2.5 text-xs font-medium text-slate-700"
                             >
-                              <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
+                              <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#1877f2] text-white">
                                 <Icon name="check" size={10} />
                               </span>
                               <span>{item}</span>
@@ -322,8 +322,8 @@ export default async function ServiceDetailPage({
                         LABORATORY TESTS, PRICES AND TURN AROUND TIME
                       </h3>
                     </div>
-                    <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-700 border border-emerald-200">
-                      <Icon name="check-circle" size={14} className="text-emerald-500" />
+                    <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3.5 py-1 text-xs font-bold text-[#1877f2] border border-blue-200">
+                      <Icon name="check-circle" size={14} className="text-[#1877f2]" />
                       <span>17 Official Tests</span>
                     </div>
                   </div>
@@ -335,7 +335,7 @@ export default async function ServiceDetailPage({
                           <th scope="col" className="px-4 py-3.5 font-bold">NO</th>
                           <th scope="col" className="px-4 py-3.5 font-bold">TEST</th>
                           <th scope="col" className="px-4 py-3.5 font-bold">PRICE</th>
-                          <th scope="col" className="px-4 py-3.5 font-bold text-emerald-300">TIME</th>
+                          <th scope="col" className="px-4 py-3.5 font-bold text-sky-300">TIME</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-line">
@@ -347,8 +347,8 @@ export default async function ServiceDetailPage({
                               {t.price || "Available at Reception"}
                             </td>
                             <td className="px-4 py-3">
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 border border-emerald-200">
-                                <Icon name="clock" size={12} className="text-emerald-600" />
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-bold text-[#1877f2] border border-blue-200">
+                                <Icon name="clock" size={12} className="text-[#1877f2]" />
                                 {t.time}
                               </span>
                             </td>
@@ -365,13 +365,13 @@ export default async function ServiceDetailPage({
             <aside className="lg:col-span-4 space-y-5">
               {/* Contact Card */}
               <div className="rounded-2xl border border-line/80 bg-white p-6 shadow-sm">
-                <div className="flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-widest text-emerald-600">
-                  <span className="h-0.5 w-4 bg-emerald-500" />
+                <div className="flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-widest text-[#1877f2]">
+                  <span className="h-0.5 w-4 bg-[#1877f2]" />
                   <span>CONTACT {service.name.toUpperCase()}</span>
                 </div>
 
                 <div className="mt-4 flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-500 border border-red-100">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#1877f2] border border-blue-100">
                     <Icon name="phone" size={18} />
                   </div>
                   <div>
@@ -393,7 +393,7 @@ export default async function ServiceDetailPage({
                       href={wa}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-2 rounded-full bg-emerald-500 py-2.5 px-4 text-xs font-bold text-white shadow-sm hover:bg-emerald-600 transition-colors"
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#1877f2] py-2.5 px-4 text-xs font-bold text-white shadow-sm hover:bg-[#1464d0] transition-colors"
                     >
                       <Icon name="chat" size={15} />
                       <span>Chat on WhatsApp</span>
@@ -409,7 +409,7 @@ export default async function ServiceDetailPage({
                 </div>
 
                 <div className="mt-4 pt-4 border-t border-line flex items-start gap-2.5 text-xs text-slate-600">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-500">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#1877f2]">
                     <Icon name="pin" size={13} />
                   </span>
                   <div>
@@ -425,12 +425,12 @@ export default async function ServiceDetailPage({
               {/* Standards Card */}
               <div className="rounded-2xl bg-gradient-to-r from-[#09356a] to-[#0d478a] p-6 text-white shadow-md">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/40">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sky-400/20 text-sky-300 ring-1 ring-sky-400/40">
                     <Icon name="hand-heart" size={22} />
                   </div>
                   <div>
-                    <div className="flex items-center gap-1.5 text-[0.6rem] font-bold uppercase tracking-widest text-emerald-300">
-                      <span className="h-0.5 w-3 bg-emerald-400" />
+                    <div className="flex items-center gap-1.5 text-[0.6rem] font-bold uppercase tracking-widest text-sky-300">
+                      <span className="h-0.5 w-3 bg-sky-400" />
                       <span>OUR STANDARDS</span>
                     </div>
                     <h3 className="mt-1 font-display text-base font-bold text-white">
@@ -441,7 +441,7 @@ export default async function ServiceDetailPage({
                     </p>
                     <Link
                       href="/about"
-                      className="mt-3 inline-flex items-center gap-1 text-[0.65rem] font-bold uppercase tracking-wider text-emerald-300 hover:text-white transition-colors"
+                      className="mt-3 inline-flex items-center gap-1 text-[0.65rem] font-bold uppercase tracking-wider text-sky-300 hover:text-white transition-colors"
                     >
                       <span>ARROWS CARE MEDICAL CENTRE &rarr;</span>
                     </Link>

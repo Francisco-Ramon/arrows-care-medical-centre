@@ -114,11 +114,11 @@ export default async function ContactPage() {
 
               <div className="card p-6">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#1877f2] text-white">
                     <Icon name="pin" size={22} />
                   </div>
                   <div>
-                    <h2 className="text-sm font-bold tracking-wider text-emerald-700 uppercase">
+                    <h2 className="text-sm font-bold tracking-wider text-brand-700 uppercase">
                       Physical Location
                     </h2>
                     <p className="mt-1 text-xs text-muted">Nyandiwa Town, Suba-South, Homa Bay</p>
@@ -131,7 +131,7 @@ export default async function ContactPage() {
                           href={content.contact.directionsUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white uppercase tracking-wider hover:bg-emerald-700 transition-colors shadow-sm"
+                          className="inline-flex items-center gap-2 rounded-full bg-[#1877f2] px-4 py-2 text-xs font-bold text-white uppercase tracking-wider hover:bg-[#1464d0] transition-colors shadow-sm"
                         >
                           <Icon name="pin" size={13} />
                           <span>Open in Google Maps</span>
@@ -192,7 +192,7 @@ export default async function ContactPage() {
           <div className="container-page">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div>
-                <span className="eyebrow text-emerald-600">Location & Directions</span>
+                <span className="eyebrow text-[#1877f2]">Location &amp; Directions</span>
                 <h2 className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">
                   Arrows Care Medical Centre on Google Maps
                 </h2>

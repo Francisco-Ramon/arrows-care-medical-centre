@@ -39,7 +39,7 @@ export default async function AboutPage() {
         </div>
 
         <div className="container-page relative z-10 flex min-h-[320px] flex-col justify-center py-14 sm:min-h-[380px]">
-          <nav aria-label="Breadcrumb" className="text-xs font-bold tracking-widest text-emerald-300 uppercase">
+          <nav aria-label="Breadcrumb" className="text-xs font-bold tracking-widest text-sky-300 uppercase">
             <ol className="flex items-center gap-2">
               <li>
                 <Link href="/" className="hover:text-white transition-colors">
@@ -53,8 +53,8 @@ export default async function AboutPage() {
             </ol>
           </nav>
 
-          <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-300 backdrop-blur-md w-fit">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-sky-300 backdrop-blur-md w-fit">
+            <span className="h-2 w-2 rounded-full bg-sky-400 animate-pulse" />
             <span>About ACMC</span>
           </span>
 
@@ -62,7 +62,7 @@ export default async function AboutPage() {
             {content.name}
           </h1>
 
-          <p className="mt-3 font-display text-2xl text-emerald-300 italic sm:text-3xl">
+          <p className="mt-3 font-display text-2xl text-sky-300 italic sm:text-3xl">
             &ldquo;{content.tagline}&rdquo;
           </p>
 
@@ -91,11 +91,11 @@ export default async function AboutPage() {
             </div>
 
             <div className="card p-8 sm:p-10 border-line shadow-card">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-md">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1877f2] text-white shadow-md">
                 <Icon name="eye" size={28} />
               </div>
               <div className="mt-6">
-                <span className="eyebrow text-emerald-600">{content.visionHeading}</span>
+                <span className="eyebrow text-[#1877f2]">{content.visionHeading}</span>
                 <p className="mt-4 font-display text-2xl font-bold text-brand-950 sm:text-3xl">
                   &ldquo;{content.vision}&rdquo;
                 </p>
@@ -137,7 +137,7 @@ export default async function AboutPage() {
                     </span>
                   )}
                 </div>
-                <div className="mt-2 h-1 w-10 bg-emerald-500 rounded-full" />
+                <div className="mt-2 h-1 w-10 bg-[#1877f2] rounded-full" />
                 <p className="mt-4 text-sm leading-relaxed text-muted">
                   {val.text}
                 </p>

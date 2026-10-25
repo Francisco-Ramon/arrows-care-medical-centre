@@ -39,7 +39,7 @@ export default async function ServicesPage() {
         </div>
 
         <div className="container-page relative z-10 flex min-h-[300px] flex-col justify-center py-14 sm:min-h-[360px]">
-          <nav aria-label="Breadcrumb" className="text-xs font-bold tracking-widest text-emerald-300 uppercase">
+          <nav aria-label="Breadcrumb" className="text-xs font-bold tracking-widest text-sky-300 uppercase">
             <ol className="flex items-center gap-2">
               <li>
                 <Link href="/" className="hover:text-white transition-colors">
@@ -53,8 +53,8 @@ export default async function ServicesPage() {
             </ol>
           </nav>
 
-          <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-300 backdrop-blur-md w-fit">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-sky-300 backdrop-blur-md w-fit">
+            <span className="h-2 w-2 rounded-full bg-sky-400 animate-pulse" />
             <span>{content.servicesHeading}</span>
           </div>
 
@@ -62,7 +62,7 @@ export default async function ServicesPage() {
             Our Healthcare Services
           </h1>
           <p className="mt-3 max-w-2xl text-base text-slate-200 sm:text-lg">
-            Arrows Care Medical Centre delivers patient-centred medical care across 8 core departments equipped with modern diagnostic and therapeutic technology.
+            Arrows Care Medical Centre delivers patient-centred medical care across our 5 core medical services equipped with modern diagnostic and therapeutic technology.
           </p>
         </div>
       </section>
@@ -72,12 +72,12 @@ export default async function ServicesPage() {
       -------------------------------------------------------------- */}
       <section className="py-16 sm:py-24 bg-surface/40">
         <div className="container-page">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <Link
                 key={service.slug}
                 href={`/services/${service.slug}`}
-                className="group card overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:border-emerald-300 hover:shadow-lift"
+                className="group card overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 hover:border-blue-300 hover:shadow-lift"
               >
                 <div>
                   {/* Real Clinical Photo Thumbnail */}
@@ -87,7 +87,7 @@ export default async function ServicesPage() {
                         src={service.image.src}
                         alt={service.image.alt}
                         fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110"
                       />
                     ) : (
@@ -121,8 +121,8 @@ export default async function ServicesPage() {
                     {/* Machine / Feature highlights */}
                     {service.equipment && service.equipment.length > 0 && (
                       <div className="mt-4 pt-3 border-t border-line">
-                        <div className="text-[0.65rem] font-bold uppercase tracking-wider text-emerald-600">
-                          Equipment & Facilities
+                        <div className="text-[0.65rem] font-bold uppercase tracking-wider text-[#1877f2]">
+                          Equipment &amp; Facilities
                         </div>
                         <p className="mt-1 text-xs font-medium text-ink truncate">
                           {service.equipment[0]}
@@ -132,8 +132,8 @@ export default async function ServicesPage() {
                   </div>
                 </div>
 
-                <div className="px-5 pb-5 pt-2 flex items-center justify-between text-xs font-bold text-emerald-600 uppercase tracking-wider group-hover:text-emerald-700">
-                  <span>Explore Department</span>
+                <div className="px-5 pb-5 pt-2 flex items-center justify-between text-xs font-bold text-[#1877f2] uppercase tracking-wider group-hover:text-[#1464d0]">
+                  <span>Explore Service</span>
                   <Icon
                     name="arrow-right"
                     size={14}
@@ -145,8 +145,8 @@ export default async function ServicesPage() {
           </div>
 
           {/* Quick Help & Contact Prompt */}
-          <div className="card mt-16 p-8 text-center sm:p-12 border-emerald-200 shadow-lg" data-reveal>
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
+          <div className="card mt-16 p-8 text-center sm:p-12 border-blue-200 shadow-lg" data-reveal>
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-[#1877f2] border border-blue-200">
               <Icon name="phone" size={26} />
             </div>
             <h2 className="mt-4 font-display text-2xl font-bold text-ink sm:text-3xl">
@@ -165,7 +165,7 @@ export default async function ServicesPage() {
                   href={wa}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-whatsapp min-h-12 px-7"
+                  className="btn-primary min-h-12 px-7"
                 >
                   <Icon name="chat" size={18} />
                   <span>Chat on WhatsApp</span>

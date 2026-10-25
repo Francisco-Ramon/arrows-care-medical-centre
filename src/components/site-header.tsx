@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "./icons";
 
@@ -36,29 +36,9 @@ export function SiteHeader({
   postalAddress,
 }: HeaderProps) {
   const pathname = usePathname();
-  const router = useRouter();
-  const tapsRef = useRef<number[]>([]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
-
-  // Discreet owner triple-tap on the Arrows Care logo opens /admin/login
-  const handleLogoTap = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const now = Date.now();
-    tapsRef.current = tapsRef.current.filter((t) => now - t < 1500);
-    tapsRef.current.push(now);
-
-    if (tapsRef.current.length >= 3) {
-      e.preventDefault();
-      tapsRef.current = [];
-      router.push("/admin/login");
-      return;
-    }
-
-    if (pathname === "/" || tapsRef.current.length >= 2) {
-      e.preventDefault();
-    }
-  };
 
   // Close the mobile menu on navigation
   const [lastPath, setLastPath] = useState(pathname);
@@ -95,10 +75,9 @@ export function SiteHeader({
       -------------------------------------------------------------- */}
       <div className="border-b border-line/60 bg-cream">
         <div className="container-page flex h-20 items-center justify-between gap-4 py-2 lg:h-24">
-          {/* Logo & Brand Identity (Triple-tap opens /admin/login) */}
+          {/* Logo & Brand Identity */}
           <Link
             href="/"
-            onClick={handleLogoTap}
             className="flex shrink-0 items-center gap-3 select-none"
             aria-label={`${name} — home`}
           >

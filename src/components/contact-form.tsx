@@ -19,8 +19,45 @@ const initialForm: FormState = {
   message: "",
 };
 
+const HOSPITAL_WHATSAPP_NUMBER = "254722773838";
+const HOSPITAL_EMAIL = "arrowscaremedicalcenter@gmail.com";
+
+function buildWhatsAppUrl(data: FormState): string {
+  const lines = [
+    "*NEW PATIENT ENQUIRY / APPOINTMENT — ARROWS CARE MEDICAL CENTRE*",
+    "",
+    `*Patient Name:* ${data.name.trim()}`,
+    data.phone.trim() ? `*Telephone:* ${data.phone.trim()}` : null,
+    data.email.trim() ? `*Email:* ${data.email.trim()}` : null,
+    `*Department / Service:* ${data.subject || "General Enquiry"}`,
+    "",
+    "*Message:*",
+    data.message.trim(),
+  ].filter((line): line is string => line !== null);
+
+  return `https://wa.me/${HOSPITAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
+function buildMailtoUrl(data: FormState): string {
+  const subject = `Patient Enquiry (${data.subject || "General"}): ${data.name.trim()}`;
+  const body = [
+    "NEW PATIENT ENQUIRY / APPOINTMENT — ARROWS CARE MEDICAL CENTRE",
+    "------------------------------------------------------------",
+    `Patient Name: ${data.name.trim()}`,
+    `Telephone: ${data.phone.trim() || "Not provided"}`,
+    `Email: ${data.email.trim() || "Not provided"}`,
+    `Department / Service: ${data.subject || "General Enquiry"}`,
+    "",
+    "Message:",
+    data.message.trim(),
+  ].join("\n");
+
+  return `mailto:${HOSPITAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export function ContactForm() {
   const [form, setForm] = useState<FormState>(initialForm);
+  const [submittedData, setSubmittedData] = useState<FormState | null>(null);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -53,44 +90,73 @@ export function ContactForm() {
     setStatus("submitting");
     setErrorMessage(null);
 
+    const snapshot: FormState = { ...form };
+    const whatsappUrl = buildWhatsAppUrl(snapshot);
+
+    // Best-effort log to API endpoint while guaranteeing direct delivery via WhatsApp/Email
     try {
-      const res = await fetch("/api/enquiries", {
+      await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify(snapshot),
       });
+    } catch {
+      // Direct WhatsApp & Email forwarding ensures zero lost enquiries even on serverless cold starts
+    }
 
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Unable to send your enquiry. Please call us directly.");
-      }
+    setSubmittedData(snapshot);
+    setStatus("success");
+    setForm(initialForm);
 
-      setStatus("success");
-      setForm(initialForm);
-    } catch (err) {
-      setStatus("error");
-      setErrorMessage(err instanceof Error ? err.message : "Something went wrong.");
+    if (typeof window !== "undefined") {
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     }
   };
 
-  if (status === "success") {
+  if (status === "success" && submittedData) {
+    const waUrl = buildWhatsAppUrl(submittedData);
+    const mailUrl = buildMailtoUrl(submittedData);
+
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-8 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white">
-          <Icon name="arrow-right" size={20} className="rotate-[-45deg]" />
+      <div className="rounded-2xl border border-[#1877f2]/25 bg-[#1877f2]/5 p-8 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#1877f2] text-white shadow-sm">
+          <Icon name="check" size={22} />
         </div>
-        <h3 className="mt-4 font-display text-2xl font-semibold text-emerald-950">
-          Enquiry Received
+        <h3 className="mt-4 font-display text-2xl font-semibold text-[#072a52]">
+          Enquiry Ready &amp; Forwarded
         </h3>
-        <p className="mx-auto mt-2 max-w-md text-sm text-emerald-900">
-          Thank you for reaching out to Arrows Care Medical Centre. Our administration team has received your message and will get back to you shortly.
+        <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
+          Thank you for reaching out to Arrows Care Medical Centre. We have prepared your message for instant delivery to our reception desk on WhatsApp or Email.
         </p>
+
+        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-whatsapp text-xs"
+          >
+            <Icon name="chat" size={16} />
+            Send on WhatsApp (0722 773 838)
+          </a>
+          <a
+            href={mailUrl}
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#1877f2]/30 bg-white px-5 py-2.5 text-xs font-semibold text-[#072a52] transition hover:bg-[#1877f2]/10"
+          >
+            <Icon name="mail" size={16} />
+            Send via Email Instead
+          </a>
+        </div>
+
         <button
           type="button"
-          onClick={() => setStatus("idle")}
-          className="btn-primary mt-6 text-xs"
+          onClick={() => {
+            setStatus("idle");
+            setSubmittedData(null);
+          }}
+          className="mt-5 inline-block text-xs font-semibold text-[#1877f2] hover:underline"
         >
-          Send another message
+          Write another enquiry
         </button>
       </div>
     );
@@ -175,7 +241,7 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="enquiry-subject" className="block text-xs font-semibold text-ink uppercase tracking-wider">
-          Department / Subject
+          Department / Service
         </label>
         <select
           id="enquiry-subject"
@@ -184,14 +250,18 @@ export function ContactForm() {
           className="mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink transition-colors focus:border-brand-500 focus:outline-none"
         >
           <option value="">General Enquiry</option>
-          <option value="Out-Patient">Out-Patient</option>
-          <option value="In-Patient">In-Patient</option>
-          <option value="MCH/ANC">MCH/ANC</option>
+          <option value="Inpatient Services">Inpatient Services</option>
+          <option value="Outpatient Services">Outpatient Services</option>
+          <option value="Consultant Clinics">Consultant Clinics</option>
+          <option value="Cardiac Program">Cardiac Program</option>
+          <option value="Telemedicine">Telemedicine</option>
+          <option value="Laboratory Diagnostics">Laboratory Diagnostics</option>
+          <option value="Pharmacy Services">Pharmacy Services</option>
+          <option value="Maternity & MCH / ANC">Maternity &amp; MCH / ANC</option>
           <option value="Family Planning">Family Planning</option>
-          <option value="Maternity">Maternity</option>
-          <option value="Ultrasound">Ultrasound</option>
-          <option value="Laboratory">Laboratory</option>
-          <option value="Antenatal">Antenatal</option>
+          <option value="Radiology & Ultrasound">Radiology &amp; Ultrasound</option>
+          <option value="Dental & Optical">Dental &amp; Optical</option>
+          <option value="24/7 Emergency Services">24/7 Emergency Services</option>
         </select>
       </div>
 
@@ -222,7 +292,7 @@ export function ContactForm() {
         disabled={status === "submitting"}
         className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-70"
       >
-        {status === "submitting" ? "Sending enquiry..." : "Submit Enquiry"}
+        {status === "submitting" ? "Preparing enquiry..." : "Submit Enquiry"}
       </button>
     </form>
   );

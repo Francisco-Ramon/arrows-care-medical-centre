@@ -56,17 +56,12 @@ function buildSeamlessEcgPath(cycles: number): string {
 const SEAMLESS_ECG_PATH = buildSeamlessEcgPath(16);
 
 export function EcgLoader({ mode = "initial" }: EcgLoaderProps) {
-  const [progress, setProgress] = useState<number>(mode === "route" ? 35 : 18);
   const [exiting, setExiting] = useState(false);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     if (mode === "route") {
-      // Indeterminate smooth progress increment while Next.js Suspense boundary is active
-      const timer = window.setInterval(() => {
-        setProgress((prev) => (prev < 90 ? prev + (90 - prev) * 0.18 : prev));
-      }, 180);
-      return () => window.clearInterval(timer);
+      return;
     }
 
     let isMounted = true;
@@ -74,7 +69,6 @@ export function EcgLoader({ mode = "initial" }: EcgLoaderProps) {
 
     const completeLoading = () => {
       if (!isMounted) return;
-      setProgress(100);
       setExiting(true);
       fadeTimeout = window.setTimeout(() => {
         if (isMounted) setVisible(false);
@@ -84,11 +78,7 @@ export function EcgLoader({ mode = "initial" }: EcgLoaderProps) {
     // Track genuine browser readiness (DOM interactive -> fonts -> window load)
     const updateFromReadiness = () => {
       if (!isMounted) return;
-      if (document.readyState === "loading") {
-        setProgress(35);
-      } else if (document.readyState === "interactive") {
-        setProgress(72);
-      } else if (document.readyState === "complete") {
+      if (document.readyState === "complete") {
         completeLoading();
       }
     };
@@ -141,7 +131,8 @@ export function EcgLoader({ mode = "initial" }: EcgLoaderProps) {
           display: flex;
           flex-direction: column;
           align-items: center;
-          justify-content: space-between;
+          justify-content: center;
+          gap: clamp(1.25rem, 4vh, 2.5rem);
           width: 100vw;
           height: 100dvh;
           overflow: hidden;
@@ -166,31 +157,11 @@ export function EcgLoader({ mode = "initial" }: EcgLoaderProps) {
           flex-direction: column;
           align-items: center;
           text-align: center;
-          margin-top: clamp(0.5rem, 3vh, 2.5rem);
           z-index: 2;
         }
 
-        .acmc-ecg-logo-badge {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          padding: 0.75rem 1.35rem;
-          border-radius: 1.125rem;
-          background: rgba(255, 255, 255, 0.96);
-          box-shadow:
-            0 0 32px rgba(0, 168, 255, 0.25),
-            0 10px 25px rgba(0, 0, 0, 0.35);
-          border: 1px solid rgba(124, 232, 255, 0.35);
-        }
-
-        .acmc-ecg-hospital-name {
-          margin-top: 1rem;
-          font-size: clamp(0.82rem, 1.5vw, 1rem);
-          font-weight: 800;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: #e2f1ff;
-          text-shadow: 0 2px 12px rgba(0, 162, 255, 0.35);
+        .acmc-ecg-logo-img {
+          filter: drop-shadow(0 0 18px rgba(0, 180, 255, 0.35));
         }
 
         /* Full-width ECG stage */
@@ -202,7 +173,6 @@ export function EcgLoader({ mode = "initial" }: EcgLoaderProps) {
           display: flex;
           align-items: center;
           overflow: hidden;
-          margin: 0.5rem 0;
           mask-image: linear-gradient(
             90deg,
             transparent 0%,
@@ -264,53 +234,6 @@ export function EcgLoader({ mode = "initial" }: EcgLoaderProps) {
           }
         }
 
-        /* Bottom status, progress bar, and tagline */
-        .acmc-ecg-footer {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          text-align: center;
-          width: 100%;
-          max-width: 22rem;
-          gap: 0.85rem;
-          margin-bottom: clamp(0.5rem, 2vh, 1.5rem);
-          z-index: 2;
-        }
-
-        .acmc-ecg-status {
-          font-size: 0.8rem;
-          font-weight: 500;
-          letter-spacing: 0.04em;
-          color: #93c5fd;
-        }
-
-        .acmc-ecg-progress-track {
-          position: relative;
-          width: 100%;
-          max-width: 14rem;
-          height: 3px;
-          border-radius: 9999px;
-          background: rgba(30, 64, 124, 0.55);
-          overflow: hidden;
-        }
-
-        .acmc-ecg-progress-bar {
-          height: 100%;
-          border-radius: 9999px;
-          background: linear-gradient(90deg, #0077ff 0%, #00d4ff 60%, #7ce8ff 100%);
-          box-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
-          transition: width 0.28s ease-out;
-        }
-
-        .acmc-ecg-tagline {
-          margin-top: 0.35rem;
-          font-size: clamp(0.7rem, 1.2vw, 0.8rem);
-          font-weight: 700;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          color: rgba(226, 241, 255, 0.88);
-        }
-
         @media (prefers-reduced-motion: reduce) {
           .acmc-ecg-track {
             animation-duration: 28s;
@@ -321,19 +244,16 @@ export function EcgLoader({ mode = "initial" }: EcgLoaderProps) {
         }
       `}</style>
 
-      {/* Upper-Middle Brand Identity */}
+      {/* Transparent Arrows Care Logo (No White Background) */}
       <div className="acmc-ecg-brand">
-        <div className="acmc-ecg-logo-badge">
-          <Image
-            src="/brand/acmc-logo-transparent.png"
-            alt="Arrows Care Medical Centre"
-            width={164}
-            height={131}
-            priority
-            className="h-14 w-auto sm:h-16"
-          />
-        </div>
-        <p className="acmc-ecg-hospital-name">Arrows Care Medical Centre</p>
+        <Image
+          src="/brand/acmc-logo-transparent.png"
+          alt="Arrows Care Medical Centre"
+          width={180}
+          height={144}
+          priority
+          className="acmc-ecg-logo-img h-20 w-auto sm:h-24"
+        />
       </div>
 
       {/* Full-Viewport Continuously Scrolling Electric-Blue ECG Waveform */}
@@ -397,18 +317,6 @@ export function EcgLoader({ mode = "initial" }: EcgLoaderProps) {
             />
           </svg>
         </div>
-      </div>
-
-      {/* Concise Loading Message, Slim Progress Indicator & Tagline */}
-      <div className="acmc-ecg-footer">
-        <p className="acmc-ecg-status">Loading patient care portal...</p>
-        <div className="acmc-ecg-progress-track" aria-hidden="true">
-          <div
-            className="acmc-ecg-progress-bar"
-            style={{ width: `${Math.min(100, Math.max(12, progress))}%` }}
-          />
-        </div>
-        <p className="acmc-ecg-tagline">BETTER CARE. HEALTHIER COMMUNITIES.</p>
       </div>
     </div>
   );

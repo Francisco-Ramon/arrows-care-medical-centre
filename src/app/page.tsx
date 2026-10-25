@@ -34,7 +34,7 @@ export default async function HomePage() {
             {/* Left Hero Copy */}
             <div className="lg:col-span-7">
               <div className="flex items-center gap-2.5 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-slate-200">
-                <span className="h-0.5 w-6 bg-emerald-400" />
+                <span className="h-0.5 w-6 bg-sky-400" />
                 <span>QUALITY HEALTHCARE FOR A HEALTHIER TOMORROW</span>
               </div>
 
@@ -43,7 +43,7 @@ export default async function HomePage() {
                 <br />
                 Modern Medicine.
                 <br />
-                <span className="text-emerald-400">Better Lives.</span>
+                <span className="text-sky-300">Better Lives.</span>
               </h1>
 
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
@@ -54,7 +54,7 @@ export default async function HomePage() {
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-emerald-500 px-6 py-3 text-xs font-bold text-white shadow-lg shadow-emerald-950/30 hover:bg-emerald-600 transition-colors"
+                  className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#1877f2] px-6 py-3 text-xs font-bold text-white shadow-lg shadow-blue-950/30 hover:bg-[#1464d0] transition-colors"
                 >
                   <Icon name="clock" size={16} />
                   <span>Book an Appointment &rarr;</span>
@@ -72,7 +72,7 @@ export default async function HomePage() {
             {/* Right Floating "Your Health Our Priority" Badge */}
             <div className="hidden lg:flex lg:col-span-5 lg:justify-end lg:self-end lg:pb-6">
               <div className="inline-flex items-center gap-3.5 rounded-2xl bg-white px-5 py-3.5 text-[#0f2942] shadow-2xl border border-slate-100">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1877f2] text-white shadow-sm">
                   <Icon name="shield-check" size={20} />
                 </div>
                 <div>
@@ -173,7 +173,7 @@ export default async function HomePage() {
             <div className="flex flex-col justify-between rounded-2xl border border-line/80 bg-white p-7 shadow-sm hover:shadow-md transition-shadow">
               <div>
                 <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 border border-emerald-100">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-[#1877f2] border border-blue-100">
                     <Icon name="eye" size={24} />
                   </div>
                   <span className="font-display text-2xl font-bold text-slate-200">
@@ -192,7 +192,7 @@ export default async function HomePage() {
 
               <Link
                 href="/about"
-                className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700"
+                className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#1877f2] hover:text-[#1464d0]"
               >
                 <span>Excellence in Service</span>
                 <span>&rarr;</span>
@@ -222,7 +222,7 @@ export default async function HomePage() {
 
               <Link
                 href="/about"
-                className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 hover:text-white"
+                className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 hover:text-white"
               >
                 <span>Patient-Centred Care</span>
                 <span>&rarr;</span>
@@ -233,7 +233,7 @@ export default async function HomePage() {
             <div className="flex flex-col justify-between rounded-2xl border border-line/80 bg-white p-7 shadow-sm hover:shadow-md transition-shadow">
               <div>
                 <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 border border-emerald-100">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-[#1877f2] border border-blue-100">
                     <Icon name="hand-heart" size={24} />
                   </div>
                   <span className="font-display text-2xl font-bold text-slate-200">
@@ -248,7 +248,7 @@ export default async function HomePage() {
                 <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-slate-600">
                   {content.coreValues.map((val) => (
                     <li key={val.label} className="flex items-start gap-2">
-                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
+                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#1877f2] text-white">
                         <Icon name="check" size={10} />
                       </span>
                       <span>
@@ -261,7 +261,7 @@ export default async function HomePage() {
 
               <Link
                 href="/about"
-                className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700"
+                className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#1877f2] hover:text-[#1464d0]"
               >
                 <span>Our Values</span>
                 <span>&rarr;</span>
@@ -279,8 +279,8 @@ export default async function HomePage() {
           {/* Header Row */}
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-xl">
-              <div className="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-widest text-emerald-600">
-                <span className="h-0.5 w-5 bg-emerald-500" />
+              <div className="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-widest text-[#1877f2]">
+                <span className="h-0.5 w-5 bg-[#1877f2]" />
                 <span>OUR SERVICES</span>
               </div>
               <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0f2942] sm:text-3xl">
@@ -293,7 +293,7 @@ export default async function HomePage() {
 
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1877f2] hover:text-[#1464d0]"
             >
               <span>View All Services</span>
               <span>&rarr;</span>
@@ -305,14 +305,14 @@ export default async function HomePage() {
             {services.map((service, idx) => {
               const badgeColor =
                 idx % 2 === 1
-                  ? "bg-[#1c5598] text-white"
-                  : "bg-emerald-500 text-white";
+                  ? "bg-[#0b3b75] text-white"
+                  : "bg-[#1877f2] text-white";
 
               return (
                 <Link
                   key={service.slug}
                   href={`/services/${service.slug}`}
-                  className="group flex flex-col justify-between rounded-2xl border border-line/80 bg-white p-3.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-md"
+                  className="group flex flex-col justify-between rounded-2xl border border-line/80 bg-white p-3.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md"
                 >
                   <div>
                     {/* Thumbnail Image */}
@@ -341,7 +341,7 @@ export default async function HomePage() {
 
                     {/* Title & Description */}
                     <div className="px-1 pt-2.5">
-                      <h3 className="font-display text-sm font-bold text-[#0f2942] group-hover:text-emerald-600 transition-colors">
+                      <h3 className="font-display text-sm font-bold text-[#0f2942] group-hover:text-[#1877f2] transition-colors">
                         {service.name}
                       </h3>
                       <p className="mt-1.5 text-[0.72rem] leading-relaxed text-slate-600 line-clamp-3">
@@ -350,7 +350,7 @@ export default async function HomePage() {
                     </div>
                   </div>
 
-                  <div className="px-1 pt-4 pb-1 inline-flex items-center gap-1 text-xs font-bold text-emerald-600 group-hover:text-emerald-700">
+                  <div className="px-1 pt-4 pb-1 inline-flex items-center gap-1 text-xs font-bold text-[#1877f2] group-hover:text-[#1464d0]">
                     <span>Learn More</span>
                     <span>&rarr;</span>
                   </div>
@@ -382,8 +382,8 @@ export default async function HomePage() {
 
             {/* Right About Copy + 4 Trust Badges */}
             <div className="lg:col-span-7">
-              <div className="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-widest text-emerald-600">
-                <span className="h-0.5 w-5 bg-emerald-500" />
+              <div className="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-widest text-[#1877f2]">
+                <span className="h-0.5 w-5 bg-[#1877f2]" />
                 <span>ABOUT US</span>
               </div>
 
@@ -464,10 +464,10 @@ export default async function HomePage() {
       <section className="py-12 sm:py-16 bg-cream border-t border-line/60" data-reveal>
         <div className="container-page">
           <div className="mx-auto max-w-xl text-center">
-            <div className="inline-flex items-center justify-center gap-2 text-[0.7rem] font-bold uppercase tracking-widest text-emerald-600">
-              <span className="h-0.5 w-5 bg-emerald-500" />
+            <div className="inline-flex items-center justify-center gap-2 text-[0.7rem] font-bold uppercase tracking-widest text-[#1877f2]">
+              <span className="h-0.5 w-5 bg-[#1877f2]" />
               <span>WHY CHOOSE US</span>
-              <span className="h-0.5 w-5 bg-emerald-500" />
+              <span className="h-0.5 w-5 bg-[#1877f2]" />
             </div>
             <h2 className="mt-2 font-display text-2xl font-bold text-[#0f2942] sm:text-3xl">
               Your Health. Our Priority.
@@ -552,7 +552,7 @@ export default async function HomePage() {
               <div className="flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-500 px-6 py-2.5 text-xs font-bold text-white shadow-md hover:bg-emerald-600 transition-colors"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1877f2] px-6 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#1464d0] transition-colors"
                 >
                   <span>Book an Appointment</span>
                   <span>&rarr;</span>

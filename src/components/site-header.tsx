@@ -127,7 +127,7 @@ export function SiteHeader({
                 href={`mailto:${email}`}
                 className="group flex items-center gap-3 text-xs text-muted transition-colors hover:text-brand-700"
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#1877f2] border border-blue-200 group-hover:bg-[#1877f2] group-hover:text-white transition-colors">
                   <Icon name="mail" size={16} />
                 </div>
                 <div>
@@ -141,7 +141,7 @@ export function SiteHeader({
 
             {postalAddress && (
               <div className="flex items-center gap-3 text-xs text-muted">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#1877f2] border border-blue-200">
                   <Icon name="pin" size={16} />
                 </div>
                 <div>
@@ -385,7 +385,7 @@ function DesktopDropdown({
           open ? "visible translate-y-0 opacity-100" : "invisible translate-y-1 opacity-0"
         }`}
       >
-        <ul className="divide-y divide-dashed divide-slate-200 border-t-2 border-emerald-500 bg-white shadow-xl text-ink normal-case">
+        <ul className="divide-y divide-dashed divide-slate-200 border-t-2 border-[#1877f2] bg-white shadow-xl text-ink normal-case">
           {item.children!.map((child) => (
             <li key={child.href}>
               <Link
@@ -393,8 +393,8 @@ function DesktopDropdown({
                 aria-current={pathname === child.href ? "page" : undefined}
                 className={`block px-5 py-3 text-xs font-medium transition-colors ${
                   pathname === child.href
-                    ? "bg-emerald-50/60 text-emerald-700 font-semibold"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-emerald-600"
+                    ? "bg-blue-50/70 text-[#1877f2] font-semibold"
+                    : "text-slate-600 hover:bg-slate-50 hover:text-[#1877f2]"
                 }`}
               >
                 {child.label}

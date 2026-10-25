@@ -60,7 +60,7 @@ export function SiteFooter({
               {/* Prominent Phone Call Box */}
               <a
                 href={telHref}
-                className="inline-flex items-center gap-3 text-white hover:text-emerald-300 transition-colors"
+                className="inline-flex items-center gap-3 text-white hover:text-sky-300 transition-colors"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-white text-[#23267A] shadow-sm">
                   <Icon name="phone" size={20} />
@@ -75,7 +75,7 @@ export function SiteFooter({
                 <a
                   href={telHref}
                   aria-label="Call Arrows Care Medical Centre"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#23267A] hover:bg-emerald-400 hover:text-white transition-colors"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#23267A] hover:bg-[#1877f2] hover:text-white transition-colors"
                 >
                   <Icon name="phone" size={14} />
                 </a>
@@ -85,7 +85,7 @@ export function SiteFooter({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="WhatsApp Arrows Care Medical Centre"
-                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#23267A] hover:bg-emerald-400 hover:text-white transition-colors"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#23267A] hover:bg-[#1877f2] hover:text-white transition-colors"
                   >
                     <Icon name="chat" size={14} />
                   </a>
@@ -93,7 +93,7 @@ export function SiteFooter({
                 <a
                   href={mailHref}
                   aria-label="Email Arrows Care Medical Centre"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#23267A] hover:bg-emerald-400 hover:text-white transition-colors"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#23267A] hover:bg-[#1877f2] hover:text-white transition-colors"
                 >
                   <Icon name="mail" size={14} />
                 </a>
@@ -102,7 +102,7 @@ export function SiteFooter({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Find Arrows Care Medical Centre on Google Maps"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#23267A] hover:bg-emerald-400 hover:text-white transition-colors"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#23267A] hover:bg-[#1877f2] hover:text-white transition-colors"
                 >
                   <Icon name="pin" size={14} />
                 </a>
@@ -135,37 +135,37 @@ export function SiteFooter({
             <ul className="mt-6 space-y-2.5 text-xs text-white/90">
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/about" className="hover:text-emerald-300 transition-colors">
+                <Link href="/about" className="hover:text-sky-300 transition-colors">
                   About Us
                 </Link>
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/about#leadership" className="hover:text-emerald-300 transition-colors">
+                <Link href="/about#leadership" className="hover:text-sky-300 transition-colors">
                   Executive Leadership
                 </Link>
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/about" className="hover:text-emerald-300 transition-colors">
+                <Link href="/about" className="hover:text-sky-300 transition-colors">
                   Mission, Vision &amp; Core Values
                 </Link>
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/about" className="hover:text-emerald-300 transition-colors">
+                <Link href="/about" className="hover:text-sky-300 transition-colors">
                   Quality Standards
                 </Link>
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/departments" className="hover:text-emerald-300 transition-colors">
+                <Link href="/departments" className="hover:text-sky-300 transition-colors">
                   Hospital Departments
                 </Link>
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/contact" className="hover:text-emerald-300 transition-colors">
+                <Link href="/contact" className="hover:text-sky-300 transition-colors">
                   Contact &amp; Directions
                 </Link>
               </li>
@@ -180,37 +180,37 @@ export function SiteFooter({
             <ul className="mt-6 space-y-2.5 text-xs text-white/90">
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/services/inpatient" className="hover:text-emerald-300 transition-colors">
+                <Link href="/services/inpatient" className="hover:text-sky-300 transition-colors">
                   Inpatient
                 </Link>
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/services/outpatient" className="hover:text-emerald-300 transition-colors">
+                <Link href="/services/outpatient" className="hover:text-sky-300 transition-colors">
                   Outpatient
                 </Link>
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/services/consultation" className="hover:text-emerald-300 transition-colors">
+                <Link href="/services/consultation" className="hover:text-sky-300 transition-colors">
                   Consultant Clinics
                 </Link>
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/services/cardiac-program" className="hover:text-emerald-300 transition-colors">
+                <Link href="/services/cardiac-program" className="hover:text-sky-300 transition-colors">
                   Cardiac Program
                 </Link>
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/services/telemedicine" className="hover:text-emerald-300 transition-colors">
+                <Link href="/services/telemedicine" className="hover:text-sky-300 transition-colors">
                   Telemedicine
                 </Link>
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/departments" className="hover:text-emerald-300 transition-colors">
+                <Link href="/departments" className="hover:text-sky-300 transition-colors">
                   All Hospital Departments
                 </Link>
               </li>
@@ -225,31 +225,31 @@ export function SiteFooter({
             <ul className="mt-6 space-y-2.5 text-xs text-white/90">
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/about" className="hover:text-emerald-300 transition-colors">
+                <Link href="/about" className="hover:text-sky-300 transition-colors">
                   NHIF / SHA Accredited Care
                 </Link>
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/services/laboratory" className="hover:text-emerald-300 transition-colors">
+                <Link href="/services/laboratory" className="hover:text-sky-300 transition-colors">
                   Laboratory Turnaround Charter
                 </Link>
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/services/inpatient" className="hover:text-emerald-300 transition-colors">
+                <Link href="/services/inpatient" className="hover:text-sky-300 transition-colors">
                   Patient Admission Guidelines
                 </Link>
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/contact" className="hover:text-emerald-300 transition-colors">
+                <Link href="/contact" className="hover:text-sky-300 transition-colors">
                   Patient Confidentiality Notice
                 </Link>
               </li>
               <li className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
-                <Link href="/contact" className="hover:text-emerald-300 transition-colors">
+                <Link href="/contact" className="hover:text-sky-300 transition-colors">
                   24/7 Emergency Response
                 </Link>
               </li>

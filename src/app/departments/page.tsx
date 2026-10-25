@@ -155,9 +155,9 @@ export default async function DepartmentsPage() {
   return (
     <div className="bg-cream min-h-screen">
       {/* -------------------------------------------------------------
-          1. Departments Hero Banner (Matching Reference Banner)
+          1. Departments Hero Banner (Royal Blue matching other pages)
       -------------------------------------------------------------- */}
-      <section className="relative min-h-[260px] overflow-hidden bg-emerald-700 text-white sm:min-h-[300px]">
+      <section className="relative min-h-[260px] overflow-hidden bg-[#072a52] text-white sm:min-h-[300px]">
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/outpatient-consultation-kenya.jpg"
@@ -167,23 +167,26 @@ export default async function DepartmentsPage() {
             sizes="100vw"
             className="object-cover object-center opacity-30"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-emerald-700/90 via-teal-600/85 to-emerald-700/90" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#072a52]/95 via-[#0a386b]/85 to-[#072a52]/75" />
         </div>
 
         <div className="container-page relative z-10 flex min-h-[260px] flex-col items-center justify-center py-12 text-center sm:min-h-[300px]">
-          <h1 className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-sky-300 backdrop-blur-sm">
+            Clinical &amp; Diagnostic Units
+          </span>
+          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
             Departments
           </h1>
 
           <nav aria-label="Breadcrumb" className="mt-3 text-xs font-bold tracking-wider text-white/90">
             <ol className="flex items-center justify-center gap-2">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
+                <Link href="/" className="hover:text-sky-300 transition-colors">
                   Home
                 </Link>
               </li>
               <li aria-hidden className="text-white/70">&gt;</li>
-              <li className="text-white" aria-current="page">
+              <li className="text-sky-300" aria-current="page">
                 Departments
               </li>
             </ol>
@@ -192,7 +195,7 @@ export default async function DepartmentsPage() {
       </section>
 
       {/* -------------------------------------------------------------
-          2. 3-Column Hospital Departments Grid (Matching Reference Layout)
+          2. 3-Column Hospital Departments Grid
       -------------------------------------------------------------- */}
       <section className="py-16 sm:py-24">
         <div className="container-page">
@@ -201,13 +204,13 @@ export default async function DepartmentsPage() {
               <Link
                 key={dept.title}
                 href={dept.href}
-                className="group flex items-start gap-4 rounded-2xl p-4 transition-all duration-200 hover:bg-white hover:shadow-md"
+                className="group flex items-start gap-4 rounded-2xl border border-transparent p-4 transition-all duration-200 hover:border-slate-200 hover:bg-white hover:shadow-md"
               >
-                <div className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 transition-transform duration-300 group-hover:scale-110 group-hover:bg-emerald-600 group-hover:text-white">
+                <div className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#1877f2]/10 text-[#1877f2] transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#1877f2] group-hover:text-white">
                   <Icon name={dept.icon} size={28} />
                 </div>
                 <div>
-                  <h2 className="font-display text-base font-bold text-[#0f2942] group-hover:text-emerald-600 transition-colors sm:text-lg">
+                  <h2 className="font-display text-base font-bold text-[#0f2942] group-hover:text-[#1877f2] transition-colors sm:text-lg">
                     {dept.title}
                   </h2>
                   <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-[0.8rem]">
@@ -228,7 +231,7 @@ export default async function DepartmentsPage() {
           <div className="rounded-2xl bg-[#072a52] p-8 text-white shadow-lg sm:p-10">
             <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-emerald-300">
+                <span className="text-xs font-bold uppercase tracking-widest text-sky-300">
                   24/7 Departmental Access
                 </span>
                 <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
@@ -242,7 +245,7 @@ export default async function DepartmentsPage() {
               <div className="flex flex-wrap items-center gap-3.5">
                 <a
                   href={tel}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-500 px-6 py-2.5 text-xs font-bold text-white shadow-md hover:bg-emerald-600 transition-colors"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1877f2] px-6 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#1464d0] transition-colors"
                 >
                   <Icon name="phone" size={15} />
                   <span>Call {content.contact.phoneDisplay}</span>
@@ -252,7 +255,7 @@ export default async function DepartmentsPage() {
                     href={wa}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-emerald-400/60 bg-emerald-950/40 px-6 py-2.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500 hover:text-white transition-colors"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-2.5 text-xs font-bold text-white hover:bg-white/20 transition-colors"
                   >
                     <Icon name="chat" size={15} />
                     <span>WhatsApp Desk</span>

@@ -148,13 +148,13 @@ export default async function AboutPage() {
       </section>
 
       {/* -------------------------------------------------------------
-          4. Hospital Leadership & Executive Governance (CEO Only)
+          4. Hospital Leadership & Executive Governance (CEO Only — Non-Photo Executive Card)
       -------------------------------------------------------------- */}
       <section className="border-t border-line bg-surface/40 py-16 sm:py-24" data-reveal>
         <div className="container-page">
           <div className="max-w-2xl mx-auto text-center pb-10 border-b border-line">
             <span className="text-xs font-bold uppercase tracking-widest text-[#1c5598] sm:text-sm">
-              Leadership & Governance
+              Leadership &amp; Governance
             </span>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
               Hospital Executive Leadership
@@ -164,41 +164,76 @@ export default async function AboutPage() {
             </p>
           </div>
 
-          <div className="mt-12 max-w-sm mx-auto">
+          <div className="mt-12 max-w-3xl mx-auto">
             {leaders.map((leader) => (
               <div
                 key={leader.name}
-                className="group card overflow-hidden flex flex-col justify-between shadow-card hover:shadow-lift transition-all"
+                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg"
               >
-                <div className="relative aspect-[3/4] w-full overflow-hidden bg-brand-950">
-                  {leader.photo && (
-                    <Image
-                      src={leader.photo.src}
-                      alt={leader.photo.alt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 384px"
-                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a1e38]/80 via-transparent to-transparent" />
-                  <div className="absolute top-3 right-3 rounded-full bg-[#0a1e38]/85 px-3 py-1 text-[0.65rem] font-bold tracking-wider text-emerald-300 uppercase backdrop-blur-md">
-                    Executive
+                {/* Royal-Navy Executive Header Band */}
+                <div className="relative overflow-hidden bg-gradient-to-r from-[#072a52] via-[#0c3b70] to-[#072a52] px-6 py-8 text-white sm:px-10">
+                  <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
+                    {/* Executive Seal / Monogram Emblem (No human photo) */}
+                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white p-2.5 shadow-md">
+                      <Image
+                        src="/brand/acmc-logo-transparent.png"
+                        alt="Arrows Care Medical Centre Executive Seal"
+                        width={96}
+                        height={77}
+                        className="h-14 w-auto"
+                      />
+                    </div>
+
+                    <div className="flex-1">
+                      <div className="inline-flex items-center gap-1.5 rounded-full bg-sky-400/15 px-3 py-1 text-[0.68rem] font-bold tracking-widest text-sky-300 uppercase">
+                        <Icon name="shield-check" size={13} />
+                        <span>Office of the Chief Executive Officer</span>
+                      </div>
+                      <h3 className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
+                        {leader.name}
+                      </h3>
+                      <p className="mt-0.5 text-xs font-bold tracking-wider text-sky-300 uppercase sm:text-sm">
+                        {leader.role}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
-                <div className="p-6 text-center">
-                  <h3 className="font-display text-2xl font-bold text-brand-950">
-                    {leader.name}
-                  </h3>
-                  <div className="mt-1 text-xs font-bold uppercase tracking-wider text-emerald-600">
-                    {leader.role}
-                  </div>
-                  <div className="mx-auto my-3 h-0.5 w-12 bg-line group-hover:bg-brand-500 transition-colors" />
-                  <p className="text-xs leading-relaxed text-muted">
-                    Providing strategic direction, operational excellence, and healthcare governance at Arrows Care Medical Centre.
+                {/* Executive Governance Statement & Pillars */}
+                <div className="p-6 sm:p-10">
+                  <blockquote className="border-l-4 border-[#1877f2] pl-4 text-sm italic leading-relaxed text-slate-700 sm:text-base">
+                    &ldquo;At Arrows Care Medical Centre, we believe that attending to our patients&rsquo; medical needs with compassion, modern diagnostic technology, and clinical excellence enables them to better their lives and builds healthier communities.&rdquo;
+                  </blockquote>
+
+                  <p className="mt-4 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                    Providing strategic direction, clinical governance, and operational oversight across all inpatient, outpatient, surgical, maternal, and diagnostic departments at Arrows Care Medical Centre in Nyandiwa Town, Suba-South Subcounty, Homa Bay County.
                   </p>
-                  <div className="mt-5 pt-4 border-t border-line text-[0.7rem] font-bold uppercase tracking-wider text-[#1c5598]">
-                    ACMC Executive Governance
+
+                  <div className="mt-6 grid gap-3 border-t border-slate-100 pt-6 sm:grid-cols-3">
+                    <div className="rounded-xl bg-[#f4f8fd] p-3.5 text-center">
+                      <p className="text-[0.68rem] font-bold tracking-wider text-[#1877f2] uppercase">
+                        Clinical Governance
+                      </p>
+                      <p className="mt-1 text-xs font-semibold text-[#0f2942]">
+                        24/7 Quality &amp; Patient Safety
+                      </p>
+                    </div>
+                    <div className="rounded-xl bg-[#f4f8fd] p-3.5 text-center">
+                      <p className="text-[0.68rem] font-bold tracking-wider text-[#1877f2] uppercase">
+                        Core Mandate
+                      </p>
+                      <p className="mt-1 text-xs font-semibold text-[#0f2942]">
+                        Accessible Patient-Centred Care
+                      </p>
+                    </div>
+                    <div className="rounded-xl bg-[#f4f8fd] p-3.5 text-center">
+                      <p className="text-[0.68rem] font-bold tracking-wider text-[#1877f2] uppercase">
+                        Accreditation
+                      </p>
+                      <p className="mt-1 text-xs font-semibold text-[#0f2942]">
+                        NHIF / SHA Accredited Facility
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>

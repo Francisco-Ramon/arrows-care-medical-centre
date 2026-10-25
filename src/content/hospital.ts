@@ -39,12 +39,7 @@ export const hospital: HospitalContent = {
     {
       name: "Dr. Jack Guya",
       role: "Chief Executive Officer (CEO)",
-      photo: {
-        src: "/images/ceo-executive-profile.jpg",
-        alt: "Dr. Jack Guya — Chief Executive Officer, Arrows Care Medical Centre",
-        width: 900,
-        height: 1200,
-      },
+      photo: null,
     },
   ],
   facilities: [],

@@ -42,3 +42,5 @@ next-env.d.ts
 
 # local runtime data (fallback before Supabase)
 .data/
+
+.vercel

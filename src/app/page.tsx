@@ -164,108 +164,80 @@ export default async function HomePage() {
       </section>
 
       {/* -------------------------------------------------------------
-          3. Vision (01), Mission (02), Core Values (03) Cards
+          3. Vision, Mission & Core Values — Compact Executive Pillar Cards
       -------------------------------------------------------------- */}
-      <section className="py-14 sm:py-18" data-reveal>
+      <section className="py-10 sm:py-12" data-reveal>
         <div className="container-page">
-          <div className="grid gap-6 md:grid-cols-3 items-stretch">
-            {/* 01: VISION (White Card) */}
-            <div className="flex flex-col justify-between rounded-2xl border border-line/80 bg-white p-7 shadow-sm hover:shadow-md transition-shadow">
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-[#1877f2] border border-blue-100">
-                    <Icon name="eye" size={24} />
-                  </div>
-                  <span className="font-display text-2xl font-bold text-slate-200">
-                    01
-                  </span>
+          <div className="grid gap-4 md:grid-cols-3">
+            {/* Vision Card */}
+            <div className="group relative overflow-hidden rounded-xl border border-slate-200/90 border-t-[3px] border-t-[#1877f2] bg-white p-5 shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md">
+              <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1877f2]/10 text-[#1877f2]">
+                  <Icon name="eye" size={18} />
                 </div>
-
-                <h2 className="mt-5 font-display text-xl font-extrabold uppercase tracking-tight text-[#0f2942]">
-                  {content.visionHeading}
-                </h2>
-
-                <p className="mt-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                  {content.vision}
-                </p>
+                <div>
+                  <span className="block text-[0.65rem] font-bold uppercase tracking-widest text-[#1877f2]">
+                    Future Outlook
+                  </span>
+                  <h2 className="font-display text-base font-bold tracking-tight text-[#0f2942]">
+                    {content.visionHeading}
+                  </h2>
+                </div>
               </div>
 
-              <Link
-                href="/about"
-                className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#1877f2] hover:text-[#1464d0]"
-              >
-                <span>Excellence in Service</span>
-                <span>&rarr;</span>
-              </Link>
+              <p className="mt-3 text-xs leading-relaxed text-slate-600 sm:text-[0.82rem]">
+                {content.vision}
+              </p>
             </div>
 
-            {/* 02: MISSION (Deep Blue Center Card) */}
-            <div className="flex flex-col justify-between rounded-2xl bg-gradient-to-b from-[#0d4282] to-[#082d5c] p-7 text-white shadow-xl">
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-sky-300 border border-white/20">
-                    <Icon name="target" size={24} />
-                  </div>
-                  <span className="font-display text-2xl font-bold text-white/15">
-                    02
-                  </span>
+            {/* Mission Card */}
+            <div className="group relative overflow-hidden rounded-xl border border-slate-200/90 border-t-[3px] border-t-[#0b3b75] bg-white p-5 shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md">
+              <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0b3b75]/10 text-[#0b3b75]">
+                  <Icon name="target" size={18} />
                 </div>
-
-                <h2 className="mt-5 font-display text-xl font-extrabold uppercase tracking-tight text-white">
-                  {content.missionHeading}
-                </h2>
-
-                <p className="mt-3 text-xs leading-relaxed text-slate-200 sm:text-sm">
-                  {content.mission}
-                </p>
+                <div>
+                  <span className="block text-[0.65rem] font-bold uppercase tracking-widest text-[#0b3b75]">
+                    Clinical Mandate
+                  </span>
+                  <h2 className="font-display text-base font-bold tracking-tight text-[#0f2942]">
+                    {content.missionHeading}
+                  </h2>
+                </div>
               </div>
 
-              <Link
-                href="/about"
-                className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 hover:text-white"
-              >
-                <span>Patient-Centred Care</span>
-                <span>&rarr;</span>
-              </Link>
+              <p className="mt-3 text-xs leading-relaxed text-slate-600 sm:text-[0.82rem]">
+                {content.mission}
+              </p>
             </div>
 
-            {/* 03: CORE VALUES (White Card) */}
-            <div className="flex flex-col justify-between rounded-2xl border border-line/80 bg-white p-7 shadow-sm hover:shadow-md transition-shadow">
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-[#1877f2] border border-blue-100">
-                    <Icon name="hand-heart" size={24} />
-                  </div>
-                  <span className="font-display text-2xl font-bold text-slate-200">
-                    03
-                  </span>
+            {/* Core Values Card */}
+            <div className="group relative overflow-hidden rounded-xl border border-slate-200/90 border-t-[3px] border-t-[#1877f2] bg-white p-5 shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md">
+              <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1877f2]/10 text-[#1877f2]">
+                  <Icon name="hand-heart" size={18} />
                 </div>
-
-                <h2 className="mt-5 font-display text-xl font-extrabold uppercase tracking-tight text-[#0f2942]">
-                  {content.coreValuesHeading}
-                </h2>
-
-                <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-slate-600">
-                  {content.coreValues.map((val) => (
-                    <li key={val.label} className="flex items-start gap-2">
-                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#1877f2] text-white">
-                        <Icon name="check" size={10} />
-                      </span>
-                      <span>
-                        <strong className="font-bold text-[#0f2942]">{val.label}</strong> – {val.text}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <div>
+                  <span className="block text-[0.65rem] font-bold uppercase tracking-widest text-[#1877f2]">
+                    Guiding Principles
+                  </span>
+                  <h2 className="font-display text-base font-bold tracking-tight text-[#0f2942]">
+                    {content.coreValuesHeading}
+                  </h2>
+                </div>
               </div>
 
-              <Link
-                href="/about"
-                className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#1877f2] hover:text-[#1464d0]"
-              >
-                <span>Our Values</span>
-                <span>&rarr;</span>
-              </Link>
+              <div className="mt-3 space-y-1.5 text-xs text-slate-600">
+                {content.coreValues.map((val) => (
+                  <div key={val.label} className="flex items-baseline gap-2 leading-snug">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#1877f2]" />
+                    <p className="line-clamp-1">
+                      <strong className="font-bold text-[#0f2942]">{val.label}:</strong>{" "}
+                      <span>{val.text}</span>
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

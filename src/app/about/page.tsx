@@ -75,31 +75,45 @@ export default async function AboutPage() {
       {/* -------------------------------------------------------------
           2. Mission & Vision Cards
       -------------------------------------------------------------- */}
-      <section className="py-16 sm:py-20 bg-surface/40" data-reveal>
+      <section className="py-12 sm:py-16 bg-surface/40" data-reveal>
         <div className="container-page">
-          <div className="grid gap-8 md:grid-cols-2">
-            <div className="card p-8 sm:p-10 border-line shadow-card">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1c5598] text-white shadow-md">
-                <Icon name="target" size={28} />
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="rounded-xl border border-slate-200 border-t-[3px] border-t-[#0b3b75] bg-white p-6 shadow-sm">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0b3b75] text-white shadow-sm">
+                  <Icon name="target" size={22} />
+                </div>
+                <div>
+                  <span className="block text-[0.68rem] font-bold uppercase tracking-widest text-[#0b3b75]">
+                    Clinical Mandate
+                  </span>
+                  <h2 className="font-display text-lg font-bold text-[#0f2942] sm:text-xl">
+                    {content.missionHeading}
+                  </h2>
+                </div>
               </div>
-              <div className="mt-6">
-                <span className="eyebrow">{content.missionHeading}</span>
-                <p className="mt-4 font-display text-2xl font-bold text-brand-950 sm:text-3xl">
-                  &ldquo;{content.mission}&rdquo;
-                </p>
-              </div>
+              <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+                {content.mission}
+              </p>
             </div>
 
-            <div className="card p-8 sm:p-10 border-line shadow-card">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1877f2] text-white shadow-md">
-                <Icon name="eye" size={28} />
+            <div className="rounded-xl border border-slate-200 border-t-[3px] border-t-[#1877f2] bg-white p-6 shadow-sm">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1877f2] text-white shadow-sm">
+                  <Icon name="eye" size={22} />
+                </div>
+                <div>
+                  <span className="block text-[0.68rem] font-bold uppercase tracking-widest text-[#1877f2]">
+                    Future Outlook
+                  </span>
+                  <h2 className="font-display text-lg font-bold text-[#0f2942] sm:text-xl">
+                    {content.visionHeading}
+                  </h2>
+                </div>
               </div>
-              <div className="mt-6">
-                <span className="eyebrow text-[#1877f2]">{content.visionHeading}</span>
-                <p className="mt-4 font-display text-2xl font-bold text-brand-950 sm:text-3xl">
-                  &ldquo;{content.vision}&rdquo;
-                </p>
-              </div>
+              <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+                {content.vision}
+              </p>
             </div>
           </div>
         </div>
@@ -108,37 +122,28 @@ export default async function AboutPage() {
       {/* -------------------------------------------------------------
           3. Core Values
       -------------------------------------------------------------- */}
-      <section className="border-t border-line bg-white py-16 sm:py-24" data-reveal>
+      <section className="border-t border-line bg-white py-12 sm:py-16" data-reveal>
         <div className="container-page">
-          <div className="max-w-3xl">
+          <div className="max-w-2xl">
             <span className="eyebrow">{content.coreValuesHeading}</span>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               Principles Guiding Our Clinical Practice
             </h2>
-            <p className="mt-4 text-base text-muted sm:text-lg">
+            <p className="mt-2 text-sm text-muted sm:text-base">
               {content.coreValuesIntro}
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
             {content.coreValues.map((val) => (
-              <div key={val.label} className="card p-8 shadow-card hover:shadow-lift transition-shadow">
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="font-display text-2xl font-bold text-brand-800">
-                    {val.label}
-                  </h3>
-                  {val.needsConfirmation && (
-                    <span
-                      title="Supplied wording flagged for confirmation by the hospital"
-                      className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[0.7rem] font-semibold text-amber-800"
-                    >
-                      <Icon name="info" size={12} />
-                      <span>Review draft</span>
-                    </span>
-                  )}
-                </div>
-                <div className="mt-2 h-1 w-10 bg-[#1877f2] rounded-full" />
-                <p className="mt-4 text-sm leading-relaxed text-muted">
+              <div
+                key={val.label}
+                className="rounded-xl border border-slate-200 border-l-[3px] border-l-[#1877f2] bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
+              >
+                <h3 className="font-display text-lg font-bold text-[#0f2942]">
+                  {val.label}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
                   {val.text}
                 </p>
               </div>

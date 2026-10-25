@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
-import { getDoctors, getLeadership, getSiteContent } from "@/lib/content";
+import { getLeadership, getSiteContent } from "@/lib/content";
 import { telHref, whatsappHref } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -13,7 +13,6 @@ export const metadata: Metadata = {
 
 export default async function AboutPage() {
   const content = await getSiteContent();
-  const doctors = await getDoctors();
   const leaders = await getLeadership();
   const tel = telHref(content.contact);
   const wa = content.contact.whatsappEnabled ? whatsappHref(content.contact) : null;
@@ -149,150 +148,65 @@ export default async function AboutPage() {
       </section>
 
       {/* -------------------------------------------------------------
-          4. Subsection: Hospital Leadership & Governance
-          (Executive leaders with authentic Black portraits)
+          4. Hospital Leadership & Executive Governance (CEO Only)
       -------------------------------------------------------------- */}
       <section className="border-t border-line bg-surface/40 py-16 sm:py-24" data-reveal>
         <div className="container-page">
-          <div className="grid gap-8 items-end lg:grid-cols-12 pb-10 border-b border-line">
-            <div className="lg:col-span-7">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#1c5598] sm:text-sm">
-                Subsection: Leadership & Governance
-              </span>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                Visionary Leadership Dedicated to Patient Well-being
-              </h2>
-            </div>
-            <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-4">
-              <p className="text-sm leading-relaxed text-muted sm:text-base lg:text-right">
-                Our executive and clinical leaders uphold rigorous standards of medical ethics, operational excellence, and patient safety across all ACMC departments.
-              </p>
-              <Link
-                href="/about/leadership"
-                className="inline-flex items-center gap-2 rounded-full bg-[#1c5598] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:bg-brand-700 transition-colors"
-              >
-                <Icon name="shield-check" size={14} />
-                <span>View Full Leadership</span>
-              </Link>
-            </div>
+          <div className="max-w-2xl mx-auto text-center pb-10 border-b border-line">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#1c5598] sm:text-sm">
+              Leadership & Governance
+            </span>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              Hospital Executive Leadership
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+              Arrows Care Medical Centre is guided by executive leadership dedicated to clinical excellence, ethical integrity, and accessible patient-centred healthcare.
+            </p>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 max-w-sm mx-auto">
             {leaders.map((leader) => (
               <div
                 key={leader.name}
                 className="group card overflow-hidden flex flex-col justify-between shadow-card hover:shadow-lift transition-all"
               >
-                <div className="relative aspect-square w-full overflow-hidden bg-brand-50">
+                <div className="relative aspect-[3/4] w-full overflow-hidden bg-brand-950">
                   {leader.photo && (
                     <Image
                       src={leader.photo.src}
                       alt={leader.photo.alt}
                       fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-108"
+                      sizes="(max-width: 640px) 100vw, 384px"
+                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a1e38]/80 via-transparent to-transparent" />
                   <div className="absolute top-3 right-3 rounded-full bg-[#0a1e38]/85 px-3 py-1 text-[0.65rem] font-bold tracking-wider text-emerald-300 uppercase backdrop-blur-md">
                     Executive
                   </div>
                 </div>
 
-                <div className="p-5 text-center flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-display text-xl font-bold text-red-600">
-                      {leader.name}
-                    </h3>
-                    <div className="mt-1 text-xs font-bold uppercase tracking-wider text-emerald-600">
-                      {leader.role}
-                    </div>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-line text-[0.7rem] font-bold uppercase tracking-wider text-[#1c5598]">
-                    ACMC Leadership
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* -------------------------------------------------------------
-          5. Subsection: Meet Our Team / Doctors & Specialists Preview
-          (Directly answering user reference for subsection under About Us)
-      -------------------------------------------------------------- */}
-      <section className="border-t border-line bg-surface/50 py-16 sm:py-24" data-reveal>
-        <div className="container-page">
-          <div className="grid gap-8 items-end lg:grid-cols-12 pb-10 border-b border-line">
-            <div className="lg:col-span-7">
-              <span className="text-xs font-bold uppercase tracking-widest text-red-600 sm:text-sm">
-                Subsection: Our Doctors
-              </span>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                Leadership, Specialists, And Staff United For Your Health.
-              </h2>
-            </div>
-            <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-4">
-              <p className="text-sm leading-relaxed text-muted sm:text-base lg:text-right">
-                Our board-certified doctors and specialists are dedicated to providing expert, compassionate care whenever you need it.
-              </p>
-              <Link
-                href="/doctors"
-                className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:bg-emerald-700 transition-colors"
-              >
-                <Icon name="stethoscope" size={14} />
-                <span>Our Doctors</span>
-              </Link>
-            </div>
-          </div>
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {doctors.slice(0, 6).map((doc) => (
-              <div
-                key={doc.slug}
-                className="group card overflow-hidden flex flex-col justify-between shadow-card hover:shadow-lift transition-all"
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-brand-50">
-                  {doc.photo && (
-                    <Image
-                      src={doc.photo.src}
-                      alt={doc.photo.alt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-108"
-                    />
-                  )}
-                  <div className="absolute top-3 right-3 rounded-full bg-[#0a1e38]/85 px-3 py-1 text-[0.7rem] font-bold tracking-wider text-emerald-300 uppercase backdrop-blur-md">
-                    {doc.title}
-                  </div>
-                </div>
-
-                <div className="p-5 text-center">
-                  <h3 className="font-display text-xl font-bold text-red-600">
-                    {doc.name}
+                <div className="p-6 text-center">
+                  <h3 className="font-display text-2xl font-bold text-brand-950">
+                    {leader.name}
                   </h3>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-emerald-600">
-                    {doc.title}
+                  <div className="mt-1 text-xs font-bold uppercase tracking-wider text-emerald-600">
+                    {leader.role}
                   </div>
-                  <p className="mt-2 text-xs text-muted">
-                    {doc.specialty}
+                  <div className="mx-auto my-3 h-0.5 w-12 bg-line group-hover:bg-brand-500 transition-colors" />
+                  <p className="text-xs leading-relaxed text-muted">
+                    Providing strategic direction, operational excellence, and healthcare governance at Arrows Care Medical Centre.
                   </p>
+                  <div className="mt-5 pt-4 border-t border-line text-[0.7rem] font-bold uppercase tracking-wider text-[#1c5598]">
+                    ACMC Executive Governance
+                  </div>
                 </div>
               </div>
             ))}
           </div>
-
-          <div className="mt-10 text-center">
-            <Link
-              href="/doctors"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#1c5598] px-8 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-700 transition-colors shadow-md"
-            >
-              <span>View Full Doctors Directory & Specialist Schedules</span>
-              <Icon name="arrow-right" size={16} />
-            </Link>
-          </div>
         </div>
       </section>
+
 
       {/* -------------------------------------------------------------
           5. Hospital Institutional Identity Card
@@ -333,9 +247,9 @@ export default async function AboutPage() {
                     <span>WhatsApp</span>
                   </a>
                 )}
-                <Link href="/doctors" className="btn-ghost">
-                  <Icon name="users" size={17} />
-                  <span>Meet Our Specialists</span>
+                <Link href="/services" className="btn-ghost">
+                  <Icon name="activity" size={17} />
+                  <span>Explore Our Services</span>
                 </Link>
               </div>
             </div>

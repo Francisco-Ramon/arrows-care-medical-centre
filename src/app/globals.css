@@ -18,17 +18,22 @@
   --color-brand-900: #142946;
   --color-brand-950: #0b1a2f;
 
+  --color-cream: #faf7f2; /* Warm comforting cream background */
+  --color-cream-light: #fdfbf8;
+  --color-cream-surface: #f3ece1; /* Warm cream surface for sections */
+  --color-cream-dark: #eadfcf;
+
   --color-ink: #0f1b2d;
-  --color-muted: #4a5a70; /* 7:1 on white */
-  --color-line: #dfe7f2;
-  --color-surface: #f7f9fd;
+  --color-muted: #4a5a70; /* 7:1 on cream */
+  --color-line: #e6ded0; /* Warm subtle border matching cream */
+  --color-surface: #f3ece1; /* Cream surface section */
   --color-whatsapp: #128c4a; /* darkened for AA with white text */
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 
-  --shadow-card: 0 1px 2px rgb(15 27 45 / 0.04), 0 8px 24px -12px rgb(20 41 70 / 0.18);
-  --shadow-lift: 0 2px 4px rgb(15 27 45 / 0.05), 0 22px 44px -18px rgb(20 41 70 / 0.32);
+  --shadow-card: 0 1px 2px rgb(15 27 45 / 0.04), 0 8px 24px -12px rgb(20 41 70 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(15 27 45 / 0.05), 0 22px 44px -18px rgb(20 41 70 / 0.25);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -73,7 +78,7 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply bg-cream font-sans text-ink antialiased;
     text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4 {

@@ -92,3 +92,33 @@ export async function POST(req: Request) {
     );
   }
 }
+
+export async function GET() {
+  try {
+    const logFile = path.join(process.cwd(), ".data", "enquiries.json");
+    const existing = await fs.readFile(logFile, "utf-8");
+    const list = JSON.parse(existing);
+    return NextResponse.json({ enquiries: Array.isArray(list) ? list.reverse() : [] });
+  } catch {
+    return NextResponse.json({ enquiries: [] });
+  }
+}
+
+export async function PATCH(req: Request) {
+  try {
+    const body = await req.json().catch(() => ({}));
+    const { id, status } = body as { id?: string; status?: string };
+    if (!id || !status) {
+      return NextResponse.json({ error: "Missing id or status" }, { status: 400 });
+    }
+    const logFile = path.join(process.cwd(), ".data", "enquiries.json");
+    const existing = await fs.readFile(logFile, "utf-8");
+    const list = JSON.parse(existing) as Array<{ id: string; status: string }>;
+    const updated = list.map((item) => (item.id === id ? { ...item, status } : item));
+    await fs.writeFile(logFile, JSON.stringify(updated, null, 2), "utf-8");
+    return NextResponse.json({ success: true });
+  } catch {
+    return NextResponse.json({ error: "Unable to update enquiry" }, { status: 500 });
+  }
+}
+

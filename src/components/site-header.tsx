@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "./icons";
 
@@ -36,9 +36,29 @@ export function SiteHeader({
   postalAddress,
 }: HeaderProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const tapsRef = useRef<number[]>([]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
+
+  // Discreet owner triple-tap on the Arrows Care logo opens /admin/login
+  const handleLogoTap = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const now = Date.now();
+    tapsRef.current = tapsRef.current.filter((t) => now - t < 1500);
+    tapsRef.current.push(now);
+
+    if (tapsRef.current.length >= 3) {
+      e.preventDefault();
+      tapsRef.current = [];
+      router.push("/admin/login");
+      return;
+    }
+
+    if (pathname === "/" || tapsRef.current.length >= 2) {
+      e.preventDefault();
+    }
+  };
 
   // Close the mobile menu on navigation
   const [lastPath, setLastPath] = useState(pathname);
@@ -68,15 +88,20 @@ export function SiteHeader({
   }, [menuOpen]);
 
   return (
-    <header className="relative z-40 w-full bg-white">
+    <header className="relative z-40 w-full bg-cream">
       {/* -------------------------------------------------------------
-          Top Tier: White Header Bar with Logo and Hospital Hotlines
+          Top Tier: Warm Cream Header Bar with Logo and Hospital Hotlines
           (Inspired by Reliance Hospital reference)
       -------------------------------------------------------------- */}
-      <div className="border-b border-line/60 bg-white">
+      <div className="border-b border-line/60 bg-cream">
         <div className="container-page flex h-20 items-center justify-between gap-4 py-2 lg:h-24">
-          {/* Logo & Brand Identity */}
-          <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={`${name} — home`}>
+          {/* Logo & Brand Identity (Triple-tap opens /admin/login) */}
+          <Link
+            href="/"
+            onClick={handleLogoTap}
+            className="flex shrink-0 items-center gap-3 select-none"
+            aria-label={`${name} — home`}
+          >
             <Image
               src="/brand/acmc-logo-transparent.png"
               alt={`${name} emblem`}
@@ -216,29 +241,6 @@ export function SiteHeader({
               )}
             </ul>
           </nav>
-
-          {/* Right Action on Blue Bar */}
-          <div className="hidden items-center gap-3 lg:flex">
-            {whatsappHref && (
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-emerald-500 px-3.5 text-xs font-semibold text-white shadow-sm hover:bg-emerald-600 transition-colors"
-                title="Chat with us on WhatsApp"
-              >
-                <Icon name="chat" size={15} />
-                <span>WhatsApp</span>
-              </a>
-            )}
-
-            <Link
-              href="/contact"
-              className="inline-flex h-9 items-center justify-center rounded-full bg-white px-5 text-xs font-bold uppercase tracking-wider text-[#1c5598] shadow-sm hover:bg-brand-50 transition-colors"
-            >
-              Contact Us
-            </Link>
-          </div>
         </div>
       </div>
 
@@ -247,7 +249,7 @@ export function SiteHeader({
       -------------------------------------------------------------- */}
       <div
         id={menuId}
-        className={`fixed inset-x-0 top-[136px] bottom-0 z-50 overflow-y-auto bg-white transition-[opacity,transform,visibility] duration-300 ease-(--ease-out-soft) lg:hidden ${
+        className={`fixed inset-x-0 top-[136px] bottom-0 z-50 overflow-y-auto bg-cream transition-[opacity,transform,visibility] duration-300 ease-(--ease-out-soft) lg:hidden ${
           menuOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
         }`}
         inert={!menuOpen}
@@ -379,34 +381,23 @@ function DesktopDropdown({
 
       <div
         id={panelId}
-        className={`absolute top-full left-0 ${
-          item.children!.length > 4 ? "w-[32rem]" : "w-72"
-        } pt-1 transition-[opacity,transform,visibility] duration-200 ease-(--ease-out-soft) ${
+        className={`absolute top-full left-0 w-56 transition-[opacity,transform,visibility] duration-200 ease-(--ease-out-soft) ${
           open ? "visible translate-y-0 opacity-100" : "invisible translate-y-1 opacity-0"
         }`}
       >
-        <ul
-          className={`grid ${
-            item.children!.length > 4 ? "grid-cols-2" : "grid-cols-1"
-          } gap-1 rounded-xl border border-line bg-white p-3 shadow-lift text-ink normal-case`}
-        >
+        <ul className="divide-y divide-dashed divide-slate-200 border-t-2 border-emerald-500 bg-white shadow-xl text-ink normal-case">
           {item.children!.map((child) => (
             <li key={child.href}>
               <Link
                 href={child.href}
                 aria-current={pathname === child.href ? "page" : undefined}
-                className={`group flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                className={`block px-5 py-3 text-xs font-medium transition-colors ${
                   pathname === child.href
-                    ? "bg-brand-50 text-brand-700 font-semibold"
-                    : "text-ink/80 hover:bg-brand-50 hover:text-brand-700"
+                    ? "bg-emerald-50/60 text-emerald-700 font-semibold"
+                    : "text-slate-600 hover:bg-slate-50 hover:text-emerald-600"
                 }`}
               >
-                <span>{child.label}</span>
-                <Icon
-                  name="arrow-right"
-                  size={14}
-                  className="-translate-x-1 text-brand-400 opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100"
-                />
+                {child.label}
               </Link>
             </li>
           ))}

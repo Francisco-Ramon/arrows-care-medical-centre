@@ -102,12 +102,9 @@ export default async function ServicesPage() {
                       <Icon name={service.icon as IconName} size={18} />
                     </div>
 
-                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+                    <div className="absolute bottom-3 left-3 right-3 flex items-center text-white">
                       <span className="text-xs font-bold text-white drop-shadow">
                         {service.name}
-                      </span>
-                      <span className="rounded-full bg-emerald-500/90 px-2 py-0.5 text-[0.65rem] font-bold text-white uppercase">
-                        ACMC
                       </span>
                     </div>
                   </div>
@@ -174,9 +171,9 @@ export default async function ServicesPage() {
                   <span>Chat on WhatsApp</span>
                 </a>
               )}
-              <Link href="/doctors" className="btn-ghost min-h-12 px-6">
-                <Icon name="users" size={17} />
-                <span>View Doctors Directory</span>
+              <Link href="/about" className="btn-ghost min-h-12 px-6">
+                <Icon name="shield-check" size={17} />
+                <span>About ACMC</span>
               </Link>
             </div>
           </div>

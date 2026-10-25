@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 
 const fontSans = Plus_Jakarta_Sans({
@@ -15,11 +15,19 @@ const fontDisplay = Fraunces({
 });
 
 import "./globals.css";
+import { EcgLoader } from "@/components/ecg-loader";
 import { RevealObserver } from "@/components/reveal-observer";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader, type NavItem } from "@/components/site-header";
 import { getServices, getSiteContent } from "@/lib/content";
 import { mailHref, siteUrl, telHref, whatsappHref } from "@/lib/site";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#1c5598",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -30,8 +38,11 @@ export const metadata: Metadata = {
   description:
     "Arrows Care Medical Centre (ACMC) — accessible patient-centred healthcare with excellence in quality and service.",
   icons: {
-    icon: "/brand/acmc-logo-transparent.png",
-    apple: "/brand/acmc-logo.png",
+    icon: [
+      { url: "/brand/acmc-logo-transparent.png?v=2", type: "image/png" },
+    ],
+    shortcut: "/brand/acmc-logo-transparent.png?v=2",
+    apple: "/brand/acmc-logo.png?v=2",
   },
   openGraph: {
     title: "Arrows Care Medical Centre | We care about lives",
@@ -55,15 +66,7 @@ export default async function RootLayout({
 
   const nav: NavItem[] = [
     { href: "/", label: "Home" },
-    {
-      href: "/about",
-      label: "About Us",
-      children: [
-        { href: "/about", label: "About ACMC" },
-        { href: "/about/leadership", label: "Hospital Leadership" },
-        { href: "/doctors", label: "Our Doctors & Specialists" },
-      ],
-    },
+    { href: "/about", label: "About Us" },
     {
       href: "/services",
       label: "Services",
@@ -72,7 +75,7 @@ export default async function RootLayout({
         label: s.name,
       })),
     },
-    { href: "/doctors", label: "Our Doctors" },
+    { href: "/departments", label: "Departments" },
     { href: "/contact", label: "Contact Us" },
   ];
 
@@ -83,7 +86,8 @@ export default async function RootLayout({
       lang="en"
       className={`${fontSans.variable} ${fontDisplay.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-white font-sans text-ink">
+      <body className="flex min-h-full flex-col bg-cream font-sans text-ink">
+        <EcgLoader mode="initial" />
         <RevealObserver />
         <SiteHeader
           name={content.name}

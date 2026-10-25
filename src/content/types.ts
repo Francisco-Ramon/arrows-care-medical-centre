@@ -12,7 +12,12 @@ export type ServiceIcon =
   | "baby"
   | "scan"
   | "flask"
-  | "heart-pulse";
+  | "heart-pulse"
+  | "pill"
+  | "tooth"
+  | "eye"
+  | "theatre"
+  | "xray";
 
 export interface ApprovedImage {
   src: string;
@@ -25,8 +30,16 @@ export interface LabTestItem {
   no: number;
   test: string;
   time: string;
+  price?: string;
   category?: string;
   description?: string;
+}
+
+export interface SubServiceItem {
+  icon: ServiceIcon;
+  title: string;
+  description: string;
+  link?: string;
 }
 
 export interface Service {
@@ -45,6 +58,8 @@ export interface Service {
   bannerImage?: ApprovedImage | null;
   /** Hospital-supplied official laboratory tests & turnaround times (TAT) */
   labTests?: LabTestItem[];
+  /** Sub-services grid (e.g. outpatient sub-departments) */
+  subServices?: SubServiceItem[];
 }
 
 export interface CoreValue {
@@ -100,12 +115,20 @@ export interface ContactInfo {
   emergencyNote: string | null;
 }
 
+export interface WhyChooseUsPillar {
+  title: string;
+  description: string;
+}
+
 export interface HospitalContent {
   name: string;
   shortName: string;
   tagline: string;
   introduction: string | null;
   history: string | null;
+  story: string | null;
+  nhifAccredited: boolean;
+  nhifNote: string;
   leadership: Leader[];
   facilities: string[];
   servicesHeading: string;
@@ -118,6 +141,10 @@ export interface HospitalContent {
   coreValuesHeading: string;
   coreValuesIntro: string;
   coreValues: CoreValue[];
+  qualityStandardsHeading?: string;
+  qualityStandardsIntro?: string;
+  qualityStandards?: string[];
+  whyChooseUsPillars?: WhyChooseUsPillar[];
   contactHeading: string;
   contact: ContactInfo;
   socialLinks: SocialLink[];

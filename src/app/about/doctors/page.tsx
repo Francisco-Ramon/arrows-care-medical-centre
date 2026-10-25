@@ -1,1 +1,5 @@
-export { default, metadata } from "../../doctors/page";
+import { redirect } from "next/navigation";
+
+export default function AboutDoctorsPage() {
+  redirect("/about");
+}

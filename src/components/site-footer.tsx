@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
@@ -19,8 +18,6 @@ interface FooterProps {
 
 export function SiteFooter({
   name,
-  tagline,
-  services,
   contact,
   telHref,
   mailHref,
@@ -29,9 +26,7 @@ export function SiteFooter({
   const router = useRouter();
   const tapsRef = useRef<number[]>([]);
 
-  // PRD §7.8: discreet triple-tap on the logo opens /admin/login.
-  // Documented method, never the only access path, not relied on for security.
-  const handleLogoTap = () => {
+  const handleAdminTap = () => {
     const now = Date.now();
     tapsRef.current = tapsRef.current.filter((t) => now - t < 1200);
     tapsRef.current.push(now);
@@ -41,134 +36,257 @@ export function SiteFooter({
     }
   };
 
+  const scrollToTop = () => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
-    <footer className="border-t border-line bg-surface text-ink">
-      <div className="container-page py-14 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          {/* Brand + tagline (verbatim) */}
-          <div className="lg:col-span-4">
-            <button
-              type="button"
-              onClick={handleLogoTap}
-              className="group inline-flex items-center gap-3 text-left focus-visible:outline-brand-500"
-              title={`${name} — triple-tap for administration`}
-              aria-label={`${name} logo`}
+    <footer className="relative bg-[#23267A] text-white">
+      <div className="container-page py-12 lg:py-16">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          {/* 1. GET IN TOUCH WITH US */}
+          <div>
+            <h2
+              onClick={handleAdminTap}
+              className="border-b border-white/20 pb-3 text-xs font-bold tracking-wider text-white uppercase cursor-pointer select-none"
+              title={name}
             >
-              <Image
-                src="/brand/acmc-logo-transparent.png"
-                alt=""
-                width={196}
-                height={157}
-                className="h-14 w-auto transition-transform duration-200 group-hover:scale-105"
-              />
-            </button>
-            <p className="mt-4 text-xs font-bold tracking-[0.16em] text-brand-600 uppercase">
-              {name}
-            </p>
-            <p className="mt-1 font-display text-xl text-brand-900 italic">
-              &ldquo;{tagline}&rdquo;
-            </p>
-            <p className="mt-3 text-xs text-muted">
-              Prepared for Arrows Care Medical Centre (ACMC) by Aveniq Integrated Solutions Limited.
-            </p>
-          </div>
-
-          {/* Quick links */}
-          <div className="lg:col-span-2">
-            <h2 className="text-xs font-bold tracking-[0.18em] text-brand-700 uppercase">
-              Navigation
+              GET IN TOUCH WITH US
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link href="/" className="text-muted hover:text-brand-600">Home</Link>
-              </li>
-              <li>
-                <Link href="/about" className="text-muted hover:text-brand-600">About Us</Link>
-              </li>
-              <li>
-                <Link href="/about/leadership" className="text-muted hover:text-brand-600">Hospital Leadership</Link>
-              </li>
-              <li>
-                <Link href="/doctors" className="text-muted hover:text-brand-600">Our Doctors</Link>
-              </li>
-              <li>
-                <Link href="/services" className="text-muted hover:text-brand-600">Services</Link>
-              </li>
-              <li>
-                <Link href="/contact" className="text-muted hover:text-brand-600">Contact Us</Link>
-              </li>
-            </ul>
-          </div>
 
-          {/* Supplied services */}
-          <div className="lg:col-span-3">
-            <h2 className="text-xs font-bold tracking-[0.18em] text-brand-700 uppercase">
-              Services Offered
-            </h2>
-            <ul className="mt-4 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2 lg:grid-cols-1">
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/services/${s.slug}`} className="text-muted hover:text-brand-600">
-                    {s.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <div className="mt-6 space-y-5">
+              {/* Prominent Phone Call Box */}
+              <a
+                href={telHref}
+                className="inline-flex items-center gap-3 text-white hover:text-emerald-300 transition-colors"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-white text-[#23267A] shadow-sm">
+                  <Icon name="phone" size={20} />
+                </span>
+                <span className="text-lg font-extrabold tracking-wide">
+                  +254 713 998 587
+                </span>
+              </a>
 
-          {/* Contact (supplied only) */}
-          <div className="lg:col-span-3">
-            <h2 className="text-xs font-bold tracking-[0.18em] text-brand-700 uppercase">
-              Contact
-            </h2>
-            <ul className="mt-4 space-y-3 text-sm">
-              <li>
-                <a href={telHref} className="inline-flex items-center gap-2.5 text-muted hover:text-brand-600">
-                  <Icon name="phone" size={16} className="text-brand-500" />
-                  <span>{contact.phoneDisplay}</span>
+              {/* Circular Action Icons */}
+              <div className="flex items-center gap-3 pt-1">
+                <a
+                  href={telHref}
+                  aria-label="Call Arrows Care Medical Centre"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#23267A] hover:bg-emerald-400 hover:text-white transition-colors"
+                >
+                  <Icon name="phone" size={14} />
                 </a>
-              </li>
-              {whatsappHref && (
-                <li>
+                {whatsappHref && (
                   <a
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 text-muted hover:text-whatsapp"
+                    aria-label="WhatsApp Arrows Care Medical Centre"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#23267A] hover:bg-emerald-400 hover:text-white transition-colors"
                   >
-                    <Icon name="chat" size={16} className="text-whatsapp" />
-                    <span>WhatsApp</span>
+                    <Icon name="chat" size={14} />
                   </a>
-                </li>
-              )}
-              <li>
-                <a href={mailHref} className="inline-flex items-center gap-2.5 break-all text-muted hover:text-brand-600">
-                  <Icon name="mail" size={16} className="text-brand-500" />
+                )}
+                <a
+                  href={mailHref}
+                  aria-label="Email Arrows Care Medical Centre"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#23267A] hover:bg-emerald-400 hover:text-white transition-colors"
+                >
+                  <Icon name="mail" size={14} />
+                </a>
+                <a
+                  href={contact.directionsUrl || "https://maps.app.goo.gl/1KfqEiPg4xW2WB399"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Find Arrows Care Medical Centre on Google Maps"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#23267A] hover:bg-emerald-400 hover:text-white transition-colors"
+                >
+                  <Icon name="pin" size={14} />
+                </a>
+              </div>
+
+              {/* Email */}
+              <div className="pt-1">
+                <a
+                  href={mailHref}
+                  className="inline-flex items-center gap-2 text-xs text-white/90 hover:text-white break-all transition-colors"
+                >
+                  <Icon name="mail" size={14} className="shrink-0 text-white/80" />
                   <span>{contact.email}</span>
                 </a>
+              </div>
+
+              {/* Location & Postal */}
+              <div className="space-y-1 text-xs text-white/80">
+                <p>{contact.physicalAddress}</p>
+                <p>{contact.postalAddress}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* 2. WHO WE ARE */}
+          <div>
+            <h2 className="border-b border-white/20 pb-3 text-xs font-bold tracking-wider text-white uppercase">
+              WHO WE ARE
+            </h2>
+            <ul className="mt-6 space-y-2.5 text-xs text-white/90">
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/about" className="hover:text-emerald-300 transition-colors">
+                  About Us
+                </Link>
               </li>
-              <li className="flex items-start gap-2.5 text-muted">
-                <Icon name="mailbox" size={16} className="mt-0.5 shrink-0 text-brand-500" />
-                <span>{contact.postalAddress}</span>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/about#leadership" className="hover:text-emerald-300 transition-colors">
+                  Executive Leadership
+                </Link>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/about" className="hover:text-emerald-300 transition-colors">
+                  Mission, Vision &amp; Core Values
+                </Link>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/about" className="hover:text-emerald-300 transition-colors">
+                  Quality Standards
+                </Link>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/departments" className="hover:text-emerald-300 transition-colors">
+                  Hospital Departments
+                </Link>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/contact" className="hover:text-emerald-300 transition-colors">
+                  Contact &amp; Directions
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* 3. OUR SERVICES */}
+          <div>
+            <h2 className="border-b border-white/20 pb-3 text-xs font-bold tracking-wider text-white uppercase">
+              OUR SERVICES
+            </h2>
+            <ul className="mt-6 space-y-2.5 text-xs text-white/90">
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/services/inpatient" className="hover:text-emerald-300 transition-colors">
+                  Inpatient
+                </Link>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/services/outpatient" className="hover:text-emerald-300 transition-colors">
+                  Outpatient
+                </Link>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/services/consultation" className="hover:text-emerald-300 transition-colors">
+                  Consultant Clinics
+                </Link>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/services/cardiac-program" className="hover:text-emerald-300 transition-colors">
+                  Cardiac Program
+                </Link>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/services/telemedicine" className="hover:text-emerald-300 transition-colors">
+                  Telemedicine
+                </Link>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/departments" className="hover:text-emerald-300 transition-colors">
+                  All Hospital Departments
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* 4. PATIENT CARE & POLICIES */}
+          <div>
+            <h2 className="border-b border-white/20 pb-3 text-xs font-bold tracking-wider text-white uppercase">
+              PATIENT CARE &amp; POLICIES
+            </h2>
+            <ul className="mt-6 space-y-2.5 text-xs text-white/90">
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/about" className="hover:text-emerald-300 transition-colors">
+                  NHIF / SHA Accredited Care
+                </Link>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/services/laboratory" className="hover:text-emerald-300 transition-colors">
+                  Laboratory Turnaround Charter
+                </Link>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/services/inpatient" className="hover:text-emerald-300 transition-colors">
+                  Patient Admission Guidelines
+                </Link>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/contact" className="hover:text-emerald-300 transition-colors">
+                  Patient Confidentiality Notice
+                </Link>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 shrink-0 bg-sky-400" />
+                <Link href="/contact" className="hover:text-emerald-300 transition-colors">
+                  24/7 Emergency Response
+                </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-line pt-8 text-xs text-muted sm:flex-row">
-          <p>© 2026 {name}. All rights reserved.</p>
+        {/* Bottom Copyright Bar */}
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 text-xs text-white/90 sm:flex-row sm:items-center">
+          <p>
+            © Copyright 2018-2026 {name}, All rights reserved.
+          </p>
           <div className="flex items-center gap-4">
-            <Link
-              href="/admin/login"
-              className="text-muted/60 transition-colors hover:text-brand-700"
-              title="Staff administration portal"
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Scroll to top"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f4b196] text-[#23267A] shadow-md transition-transform hover:-translate-y-0.5"
             >
-              Administration
-            </Link>
+              ↑
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Floating WhatsApp Action Button */}
+      {whatsappHref && (
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+          className="fixed bottom-6 right-6 z-50 flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl transition-transform duration-200 hover:scale-108"
+        >
+          <Icon name="chat" size={26} />
+        </a>
+      )}
     </footer>
   );
 }

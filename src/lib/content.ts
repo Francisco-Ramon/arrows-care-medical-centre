@@ -2,10 +2,7 @@
  * Content data-access layer.
  *
  * Pages and components MUST read hospital content through these functions,
- * never by importing `@/content/hospital` directly. In Phase 4 (admin
- * dashboard) these functions will read from Supabase and use cache tags so
- * that saving content in the dashboard revalidates the live site without a
- * redeploy. Their signatures (async, returning plain data) will not change.
+ * never by importing `@/content/hospital` directly.
  */
 
 import { hospital } from "@/content/hospital";
@@ -15,12 +12,43 @@ export async function getSiteContent(): Promise<HospitalContent> {
   return hospital;
 }
 
+const PRIMARY_SERVICE_SLUGS = [
+  "inpatient",
+  "outpatient",
+  "consultation",
+  "cardiac-program",
+  "telemedicine",
+];
+
+/**
+ * Returns ONLY the 5 primary hospital services:
+ * Inpatient, Outpatient, Consultant Clinics, Cardiac Program, Telemedicine.
+ * All other units exist as sub-services under these 5 or on the /departments page.
+ */
 export async function getServices(): Promise<Service[]> {
+  return PRIMARY_SERVICE_SLUGS.map((slug) =>
+    hospital.services.find((s) => s.slug === slug)
+  ).filter((s): s is Service => Boolean(s));
+}
+
+/**
+ * Returns all services and sub-service/department pages for static route generation.
+ */
+export async function getAllServicePages(): Promise<Service[]> {
   return hospital.services;
 }
 
+const serviceAliases: Record<string, string> = {
+  "out-patient": "outpatient",
+  "in-patient": "inpatient",
+  "consultant-clinics": "consultation",
+  "operating-theatre": "theatre",
+  "xray": "x-ray",
+};
+
 export async function getServiceBySlug(slug: string): Promise<Service | null> {
-  return hospital.services.find((s) => s.slug === slug) ?? null;
+  const canonicalSlug = serviceAliases[slug] || slug;
+  return hospital.services.find((s) => s.slug === canonicalSlug) ?? null;
 }
 
 export async function getDoctors(): Promise<Doctor[]> {
@@ -31,10 +59,6 @@ export async function getLeadership(): Promise<Leader[]> {
   return hospital.leadership;
 }
 
-/**
- * Visibility rules — a section is only shown publicly when approved content
- * exists. Nothing is ever padded out with invented material.
- */
 export function hasDoctors(c: HospitalContent) {
   return c.doctors.length > 0;
 }

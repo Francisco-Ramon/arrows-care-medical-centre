@@ -18,7 +18,7 @@ export default async function ContactPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-brand-50/70 to-white py-16 sm:py-20">
+      <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-brand-50/70 to-cream py-16 sm:py-20">
         <div aria-hidden className="bg-cross-pattern pointer-events-none absolute inset-0 opacity-50" />
         <div className="container-page relative">
           <div className="max-w-3xl">
@@ -114,6 +114,36 @@ export default async function ContactPage() {
 
               <div className="card p-6">
                 <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white">
+                    <Icon name="pin" size={22} />
+                  </div>
+                  <div>
+                    <h2 className="text-sm font-bold tracking-wider text-emerald-700 uppercase">
+                      Physical Location
+                    </h2>
+                    <p className="mt-1 text-xs text-muted">Nyandiwa Town, Suba-South, Homa Bay</p>
+                    <p className="mt-2 text-base font-semibold text-ink">
+                      {content.contact.physicalAddress}
+                    </p>
+                    {content.contact.directionsUrl && (
+                      <div className="mt-3">
+                        <a
+                          href={content.contact.directionsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white uppercase tracking-wider hover:bg-emerald-700 transition-colors shadow-sm"
+                        >
+                          <Icon name="pin" size={13} />
+                          <span>Open in Google Maps</span>
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div className="card p-6">
+                <div className="flex items-start gap-4">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
                     <Icon name="mailbox" size={22} />
                   </div>
@@ -124,9 +154,6 @@ export default async function ContactPage() {
                     <p className="mt-1 text-xs text-muted">Official postal mail</p>
                     <p className="mt-2 text-base font-semibold text-ink">
                       {content.contact.postalAddress}
-                    </p>
-                    <p className="mt-2 text-xs text-muted">
-                      Note: Physical street directions and map location will be published once verified with the hospital.
                     </p>
                   </div>
                 </div>
@@ -156,6 +183,52 @@ export default async function ContactPage() {
           </div>
         </div>
       </section>
+
+      {/* -------------------------------------------------------------
+          Interactive Google Map Section
+      -------------------------------------------------------------- */}
+      {content.contact.mapEmbedUrl && (
+        <section className="border-t border-line bg-surface/50 py-16 sm:py-20">
+          <div className="container-page">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <span className="eyebrow text-emerald-600">Location & Directions</span>
+                <h2 className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">
+                  Arrows Care Medical Centre on Google Maps
+                </h2>
+                <p className="mt-2 text-sm text-muted">
+                  Situated in Nyandiwa Town, Suba-South Subcounty, Homa Bay County, Kenya.
+                </p>
+              </div>
+              {content.contact.directionsUrl && (
+                <a
+                  href={content.contact.directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1c5598] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-brand-700 transition-colors shadow-sm shrink-0"
+                >
+                  <Icon name="pin" size={14} />
+                  <span>Get Driving Directions</span>
+                </a>
+              )}
+            </div>
+
+            <div className="overflow-hidden rounded-3xl border border-line shadow-card bg-surface aspect-[16/9] max-h-[500px] w-full relative">
+              <iframe
+                title="Arrows Care Medical Centre Location Map"
+                src={content.contact.mapEmbedUrl}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen={false}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-full"
+              />
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }

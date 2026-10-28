@@ -343,8 +343,8 @@ export default async function HomePage() {
             <div className="lg:col-span-5">
               <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl bg-brand-950 shadow-lg border border-line">
                 <Image
-                  src="/images/clinical-diagnostic-suite.jpg"
-                  alt="Arrows Care Medical Centre Hospital Facility"
+                  src="/images/acmc-hospital-building.jpg"
+                  alt="Arrows Care Medical Centre Hospital Building in Nyandiwa Town"
                   fill
                   sizes="(max-width: 1024px) 100vw, 45vw"
                   className="object-cover object-center"

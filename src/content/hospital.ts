@@ -67,16 +67,16 @@ export const hospital: HospitalContent = {
       guidance:
         "Walk-in consultations and scheduled clinic appointments are available daily. Please bring any previous medical records.",
       image: {
-        src: "/images/doctor-consultation-v2.jpg",
-        alt: "Doctor consultation with patient at Arrows Care Medical Centre",
+        src: "/images/pediatrician-child-v2.jpg",
+        alt: "Specialist consultant clinician examining patient at Arrows Care Medical Centre",
         width: 1200,
         height: 800,
       },
       bannerImage: {
-        src: "/images/clinical-diagnostic-suite.jpg",
-        alt: "Clinical diagnostic consultation room and examination suite",
-        width: 1400,
-        height: 927,
+        src: "/images/acmc-hospital-building.jpg",
+        alt: "Arrows Care Medical Centre Hospital Facility in Nyandiwa Town",
+        width: 1280,
+        height: 556,
       },
       equipment: [
         "Digital Multi-parameter Vitals Station",
@@ -544,16 +544,16 @@ export const hospital: HospitalContent = {
       guidance:
         "Consultations are strictly confidential. Our trained healthcare providers offer individualized counseling to match your family goals.",
       image: {
-        src: "/images/family-planning-v3.jpg",
-        alt: "Happy healthy African family receiving family wellness care",
-        width: 1400,
-        height: 788,
+        src: "/images/maternity-infant-v2.jpg",
+        alt: "Mother and child receiving family health and reproductive wellness care",
+        width: 1200,
+        height: 800,
       },
       bannerImage: {
-        src: "/images/clinical-diagnostic-suite.jpg",
+        src: "/images/acmc-hospital-building.jpg",
         alt: "Private clinical counseling suite and consultation room",
-        width: 1400,
-        height: 927,
+        width: 1280,
+        height: 556,
       },
       equipment: [
         "Private Clinical Counseling & Assessment Suite",
@@ -826,16 +826,16 @@ export const hospital: HospitalContent = {
       guidance:
         "Book a telemedicine consultation via phone or WhatsApp to speak directly with our on-duty clinician.",
       image: {
-        src: "/images/doctor-consultation-v2.jpg",
-        alt: "Telemedicine and virtual consultation at Arrows Care Medical Centre",
+        src: "/images/black-doctor.jpg",
+        alt: "Doctor reviewing remote patient records for Telemedicine consultation at Arrows Care Medical Centre",
         width: 1200,
         height: 800,
       },
       bannerImage: {
-        src: "/images/outpatient-consultation-kenya.jpg",
+        src: "/images/black-doctor.jpg",
         alt: "Telemedicine clinical support at Arrows Care Medical Centre",
-        width: 1376,
-        height: 768,
+        width: 1200,
+        height: 800,
       },
       equipment: [
         "Integrated Digital Hospital Management System (HMS)",

@@ -166,72 +166,75 @@ export default async function HomePage() {
       {/* -------------------------------------------------------------
           3. Vision, Mission & Core Values — Compact Executive Pillar Cards
       -------------------------------------------------------------- */}
-      <section className="py-10 sm:py-12" data-reveal>
+      <section className="py-6 sm:py-12" data-reveal>
         <div className="container-page">
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-2.5 sm:gap-4 md:grid-cols-3">
             {/* Vision Card */}
-            <div className="group relative overflow-hidden rounded-xl border border-slate-200/90 border-t-[3px] border-t-[#1877f2] bg-white p-5 shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md">
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1877f2]/10 text-[#1877f2]">
-                  <Icon name="eye" size={18} />
+            <div className="group relative overflow-hidden rounded-lg sm:rounded-xl border border-slate-200/90 border-t-[3px] border-t-[#1877f2] bg-white px-3.5 py-3 sm:p-5 shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md">
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <div className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-md sm:rounded-lg bg-[#1877f2]/10 text-[#1877f2]">
+                  <Icon name="eye" size={15} className="sm:hidden" />
+                  <Icon name="eye" size={18} className="hidden sm:block" />
                 </div>
                 <div>
-                  <span className="block text-[0.65rem] font-bold uppercase tracking-widest text-[#1877f2]">
+                  <span className="block text-[0.58rem] sm:text-[0.65rem] font-bold uppercase tracking-widest text-[#1877f2]">
                     Future Outlook
                   </span>
-                  <h2 className="font-display text-base font-bold tracking-tight text-[#0f2942]">
+                  <h2 className="font-display text-[0.85rem] sm:text-base font-bold tracking-tight text-[#0f2942]">
                     {content.visionHeading}
                   </h2>
                 </div>
               </div>
 
-              <p className="mt-3 text-xs leading-relaxed text-slate-600 sm:text-[0.82rem]">
+              <p className="mt-2 sm:mt-3 text-[0.7rem] sm:text-[0.82rem] leading-relaxed text-slate-600">
                 {content.vision}
               </p>
             </div>
 
             {/* Mission Card */}
-            <div className="group relative overflow-hidden rounded-xl border border-slate-200/90 border-t-[3px] border-t-[#0b3b75] bg-white p-5 shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md">
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0b3b75]/10 text-[#0b3b75]">
-                  <Icon name="target" size={18} />
+            <div className="group relative overflow-hidden rounded-lg sm:rounded-xl border border-slate-200/90 border-t-[3px] border-t-[#0b3b75] bg-white px-3.5 py-3 sm:p-5 shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md">
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <div className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-md sm:rounded-lg bg-[#0b3b75]/10 text-[#0b3b75]">
+                  <Icon name="target" size={15} className="sm:hidden" />
+                  <Icon name="target" size={18} className="hidden sm:block" />
                 </div>
                 <div>
-                  <span className="block text-[0.65rem] font-bold uppercase tracking-widest text-[#0b3b75]">
+                  <span className="block text-[0.58rem] sm:text-[0.65rem] font-bold uppercase tracking-widest text-[#0b3b75]">
                     Clinical Mandate
                   </span>
-                  <h2 className="font-display text-base font-bold tracking-tight text-[#0f2942]">
+                  <h2 className="font-display text-[0.85rem] sm:text-base font-bold tracking-tight text-[#0f2942]">
                     {content.missionHeading}
                   </h2>
                 </div>
               </div>
 
-              <p className="mt-3 text-xs leading-relaxed text-slate-600 sm:text-[0.82rem]">
+              <p className="mt-2 sm:mt-3 text-[0.7rem] sm:text-[0.82rem] leading-relaxed text-slate-600">
                 {content.mission}
               </p>
             </div>
 
             {/* Core Values Card */}
-            <div className="group relative overflow-hidden rounded-xl border border-slate-200/90 border-t-[3px] border-t-[#1877f2] bg-white p-5 shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md">
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1877f2]/10 text-[#1877f2]">
-                  <Icon name="hand-heart" size={18} />
+            <div className="group relative overflow-hidden rounded-lg sm:rounded-xl border border-slate-200/90 border-t-[3px] border-t-[#1877f2] bg-white px-3.5 py-3 sm:p-5 shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md">
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <div className="flex h-7 w-7 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-md sm:rounded-lg bg-[#1877f2]/10 text-[#1877f2]">
+                  <Icon name="hand-heart" size={15} className="sm:hidden" />
+                  <Icon name="hand-heart" size={18} className="hidden sm:block" />
                 </div>
                 <div>
-                  <span className="block text-[0.65rem] font-bold uppercase tracking-widest text-[#1877f2]">
+                  <span className="block text-[0.58rem] sm:text-[0.65rem] font-bold uppercase tracking-widest text-[#1877f2]">
                     Guiding Principles
                   </span>
-                  <h2 className="font-display text-base font-bold tracking-tight text-[#0f2942]">
+                  <h2 className="font-display text-[0.85rem] sm:text-base font-bold tracking-tight text-[#0f2942]">
                     {content.coreValuesHeading}
                   </h2>
                 </div>
               </div>
 
-              <div className="mt-3 space-y-1.5 text-xs text-slate-600">
+              <div className="mt-2 sm:mt-3 space-y-1 sm:space-y-1.5 text-[0.7rem] sm:text-xs text-slate-600">
                 {content.coreValues.map((val) => (
-                  <div key={val.label} className="flex items-baseline gap-2 leading-snug">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#1877f2]" />
-                    <p className="line-clamp-1">
+                  <div key={val.label} className="flex items-baseline gap-1.5 sm:gap-2 leading-snug">
+                    <span className="h-1 w-1 sm:h-1.5 sm:w-1.5 shrink-0 rounded-full bg-[#1877f2]" />
+                    <p className="line-clamp-2 sm:line-clamp-1">
                       <strong className="font-bold text-[#0f2942]">{val.label}:</strong>{" "}
                       <span>{val.text}</span>
                     </p>
@@ -273,7 +276,7 @@ export default async function HomePage() {
           </div>
 
           {/* 5-Column Desktop / Responsive Service Cards Grid */}
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+          <div className="mt-6 sm:mt-8 grid gap-3 sm:gap-5 grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {services.map((service, idx) => {
               const badgeColor =
                 idx % 2 === 1
@@ -284,7 +287,7 @@ export default async function HomePage() {
                 <Link
                   key={service.slug}
                   href={`/services/${service.slug}`}
-                  className="group flex flex-col justify-between rounded-2xl border border-line/80 bg-white p-3.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md"
+                  className="group flex flex-col justify-between rounded-xl sm:rounded-2xl border border-line/80 bg-white p-2.5 sm:p-3.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md"
                 >
                   <div>
                     {/* Thumbnail Image */}
@@ -306,23 +309,24 @@ export default async function HomePage() {
 
                     {/* Overlapping Circular Icon Badge */}
                     <div
-                      className={`relative z-10 -mt-5 ml-3 flex h-10 w-10 items-center justify-center rounded-full ring-4 ring-white shadow-sm ${badgeColor}`}
+                      className={`relative z-10 -mt-4 sm:-mt-5 ml-2 sm:ml-3 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full ring-3 sm:ring-4 ring-white shadow-sm ${badgeColor}`}
                     >
-                      <Icon name={service.icon as IconName} size={18} />
+                      <Icon name={service.icon as IconName} size={14} className="sm:hidden" />
+                      <Icon name={service.icon as IconName} size={18} className="hidden sm:block" />
                     </div>
 
                     {/* Title & Description */}
-                    <div className="px-1 pt-2.5">
-                      <h3 className="font-display text-sm font-bold text-[#0f2942] group-hover:text-[#1877f2] transition-colors">
+                    <div className="px-0.5 sm:px-1 pt-1.5 sm:pt-2.5">
+                      <h3 className="font-display text-xs sm:text-sm font-bold text-[#0f2942] group-hover:text-[#1877f2] transition-colors">
                         {service.name}
                       </h3>
-                      <p className="mt-1.5 text-[0.72rem] leading-relaxed text-slate-600 line-clamp-3">
+                      <p className="mt-1 sm:mt-1.5 text-[0.65rem] sm:text-[0.72rem] leading-relaxed text-slate-600 line-clamp-2 sm:line-clamp-3">
                         {service.description}
                       </p>
                     </div>
                   </div>
 
-                  <div className="px-1 pt-4 pb-1 inline-flex items-center gap-1 text-xs font-bold text-[#1877f2] group-hover:text-[#1464d0]">
+                  <div className="px-0.5 sm:px-1 pt-2.5 sm:pt-4 pb-0.5 sm:pb-1 inline-flex items-center gap-1 text-[0.65rem] sm:text-xs font-bold text-[#1877f2] group-hover:text-[#1464d0]">
                     <span>Learn More</span>
                     <span>&rarr;</span>
                   </div>

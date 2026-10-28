@@ -70,9 +70,9 @@ export default async function ServicesPage() {
       {/* -------------------------------------------------------------
           2. Services Grid with Real Clinical Photography & Hover Solomotion
       -------------------------------------------------------------- */}
-      <section className="py-16 sm:py-24 bg-surface/40">
+      <section className="py-10 sm:py-24 bg-surface/40">
         <div className="container-page">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:gap-8 grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <Link
                 key={service.slug}
@@ -98,7 +98,7 @@ export default async function ServicesPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
                     {/* Department Icon Pill */}
-                    <div className="absolute top-3 left-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white/90 text-[#1c5598] shadow-md backdrop-blur-md">
+                    <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-lg sm:rounded-xl bg-white/90 text-[#1c5598] shadow-md backdrop-blur-md">
                       <Icon name={service.icon as IconName} size={18} />
                     </div>
 
@@ -110,8 +110,8 @@ export default async function ServicesPage() {
                   </div>
 
                   {/* Card Content */}
-                  <div className="p-5">
-                    <h2 className="font-display text-xl font-bold text-ink group-hover:text-brand-600 transition-colors">
+                  <div className="p-3 sm:p-5">
+                    <h2 className="font-display text-sm sm:text-xl font-bold text-ink group-hover:text-brand-600 transition-colors">
                       {service.name}
                     </h2>
                     <p className="mt-2 text-xs leading-relaxed text-muted line-clamp-2">
@@ -120,7 +120,7 @@ export default async function ServicesPage() {
 
                     {/* Machine / Feature highlights */}
                     {service.equipment && service.equipment.length > 0 && (
-                      <div className="mt-4 pt-3 border-t border-line">
+                      <div className="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-line">
                         <div className="text-[0.65rem] font-bold uppercase tracking-wider text-[#1877f2]">
                           Equipment &amp; Facilities
                         </div>
@@ -132,7 +132,7 @@ export default async function ServicesPage() {
                   </div>
                 </div>
 
-                <div className="px-5 pb-5 pt-2 flex items-center justify-between text-xs font-bold text-[#1877f2] uppercase tracking-wider group-hover:text-[#1464d0]">
+                <div className="px-3 pb-3 sm:px-5 sm:pb-5 pt-1.5 sm:pt-2 flex items-center justify-between text-[0.65rem] sm:text-xs font-bold text-[#1877f2] uppercase tracking-wider group-hover:text-[#1464d0]">
                   <span>Explore Service</span>
                   <Icon
                     name="arrow-right"

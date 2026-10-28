@@ -38,7 +38,7 @@ export default async function ContactPage() {
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Contact cards */}
             <div className="space-y-6 lg:col-span-5">
-              <div className="card p-6">
+              <div className="card p-4 sm:p-6">
                 <div className="flex items-start gap-4">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-500 text-white">
                     <Icon name="phone" size={22} />
@@ -64,7 +64,7 @@ export default async function ContactPage() {
               </div>
 
               {wa && (
-                <div className="card p-6">
+                <div className="card p-4 sm:p-6">
                   <div className="flex items-start gap-4">
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-whatsapp text-white">
                       <Icon name="chat" size={22} />
@@ -92,7 +92,7 @@ export default async function ContactPage() {
                 </div>
               )}
 
-              <div className="card p-6">
+              <div className="card p-4 sm:p-6">
                 <div className="flex items-start gap-4">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
                     <Icon name="mail" size={22} />
@@ -112,7 +112,7 @@ export default async function ContactPage() {
                 </div>
               </div>
 
-              <div className="card p-6">
+              <div className="card p-4 sm:p-6">
                 <div className="flex items-start gap-4">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#1877f2] text-white">
                     <Icon name="pin" size={22} />
@@ -142,7 +142,7 @@ export default async function ContactPage() {
                 </div>
               </div>
 
-              <div className="card p-6">
+              <div className="card p-4 sm:p-6">
                 <div className="flex items-start gap-4">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
                     <Icon name="mailbox" size={22} />
@@ -162,7 +162,7 @@ export default async function ContactPage() {
 
             {/* General enquiry form */}
             <div className="lg:col-span-7">
-              <div className="card p-8 sm:p-10">
+              <div className="card p-5 sm:p-8 md:p-10">
                 <span className="eyebrow">Message Us</span>
                 <h2 className="mt-2 font-display text-2xl font-semibold text-ink sm:text-3xl">
                   Send an Enquiry

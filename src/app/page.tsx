@@ -15,7 +15,7 @@ export default async function HomePage() {
       {/* -------------------------------------------------------------
           1. Hero Section: Dark Navy Split with Clinician Portrait & Priority Badge
       -------------------------------------------------------------- */}
-      <section className="relative min-h-[520px] overflow-hidden bg-[#062347] text-white lg:min-h-[560px]">
+      <section className="relative min-h-[380px] sm:min-h-[520px] overflow-hidden bg-[#062347] text-white lg:min-h-[560px]">
         {/* Background Image & Navy Gradient Overlay */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -29,16 +29,16 @@ export default async function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#041a36] via-[#06264d]/92 lg:via-[#06264d]/80 to-[#041a36]/20" />
         </div>
 
-        <div className="container-page relative z-10 flex min-h-[520px] flex-col justify-center py-16 pb-28 lg:min-h-[560px] lg:pb-32">
+        <div className="container-page relative z-10 flex min-h-[380px] sm:min-h-[520px] flex-col justify-center py-10 pb-20 sm:py-16 sm:pb-28 lg:min-h-[560px] lg:pb-32">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             {/* Left Hero Copy */}
             <div className="lg:col-span-7">
-              <div className="flex items-center gap-2.5 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-slate-200">
+              <div className="flex items-center gap-2 sm:gap-2.5 text-[0.6rem] sm:text-[0.7rem] font-bold uppercase tracking-[0.18em] text-slate-200">
                 <span className="h-0.5 w-6 bg-sky-400" />
                 <span>QUALITY HEALTHCARE FOR A HEALTHIER TOMORROW</span>
               </div>
 
-              <h1 className="mt-4 font-display text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
+              <h1 className="mt-3 sm:mt-4 font-display text-2xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
                 Compassionate Care,
                 <br />
                 Modern Medicine.
@@ -46,22 +46,22 @@ export default async function HomePage() {
                 <span className="text-sky-300">Better Lives.</span>
               </h1>
 
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
+              <p className="mt-3 sm:mt-4 max-w-xl text-xs leading-relaxed text-slate-200 sm:text-base">
                 At Arrows Care Medical Centre, we provide compassionate, professional and patient-centred healthcare services to support your wellbeing at every stage of life.
               </p>
 
               {/* Hero CTAs */}
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <div className="mt-5 sm:mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#1877f2] px-6 py-3 text-xs font-bold text-white shadow-lg shadow-blue-950/30 hover:bg-[#1464d0] transition-colors"
+                  className="inline-flex min-h-10 sm:min-h-12 items-center gap-2 sm:gap-2.5 rounded-full bg-[#1877f2] px-4 sm:px-6 py-2 sm:py-3 text-[0.68rem] sm:text-xs font-bold text-white shadow-lg shadow-blue-950/30 hover:bg-[#1464d0] transition-colors"
                 >
                   <Icon name="clock" size={16} />
                   <span>Book an Appointment &rarr;</span>
                 </Link>
                 <a
                   href={tel}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 bg-[#062347]/60 px-6 py-3 text-xs font-bold text-white backdrop-blur-sm hover:bg-white/15 transition-colors"
+                  className="inline-flex min-h-10 sm:min-h-12 items-center gap-2 rounded-full border border-white/40 bg-[#062347]/60 px-4 sm:px-6 py-2 sm:py-3 text-[0.68rem] sm:text-xs font-bold text-white backdrop-blur-sm hover:bg-white/15 transition-colors"
                 >
                   <Icon name="phone" size={15} />
                   <span>Call Us</span>
@@ -76,7 +76,7 @@ export default async function HomePage() {
                   <Icon name="shield-check" size={20} />
                 </div>
                 <div>
-                  <div className="text-xs font-extrabold leading-tight text-[#0f2942]">
+                  <div className="text-[0.62rem] sm:text-xs font-extrabold leading-tight text-[#0f2942]">
                     Your Health
                   </div>
                   <div className="text-xs font-extrabold leading-tight text-[#1c5598]">
@@ -92,69 +92,73 @@ export default async function HomePage() {
       {/* -------------------------------------------------------------
           2. Overlapping 4-Column Quick Info Bar
       -------------------------------------------------------------- */}
-      <section className="relative z-30 -mt-14">
+      <section className="relative z-30 -mt-10 sm:-mt-14">
         <div className="container-page">
-          <div className="rounded-2xl border border-line/80 bg-white p-5 shadow-lg sm:p-6">
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-slate-200/80">
+          <div className="rounded-xl sm:rounded-2xl border border-line/80 bg-white p-3 sm:p-5 shadow-lg sm:p-6">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-slate-200/80">
               {/* Item 1: Opening Hours */}
-              <div className="flex items-center gap-3.5 lg:pr-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
-                  <Icon name="clock" size={22} />
+              <div className="flex items-center gap-2 sm:gap-3.5 lg:pr-4">
+                <div className="flex h-8 w-8 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
+                  <Icon name="clock" size={16} className="sm:hidden" />
+                  <Icon name="clock" size={22} className="hidden sm:block" />
                 </div>
                 <div>
-                  <div className="text-xs font-extrabold text-[#0f2942]">
+                  <div className="text-[0.65rem] sm:text-xs font-extrabold text-[#0f2942]">
                     Opening Hours
                   </div>
-                  <div className="mt-0.5 text-[0.72rem] text-slate-500">
-                    Open 24 Hours / 7 Days a Week
+                  <div className="mt-0.5 text-[0.6rem] sm:text-[0.72rem] text-slate-500">
+                    24/7 Open
                   </div>
                 </div>
               </div>
 
               {/* Item 2: Our Location */}
-              <div className="flex items-center gap-3.5 lg:px-6">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
-                  <Icon name="pin" size={22} />
+              <div className="flex items-center gap-2 sm:gap-3.5 lg:px-6">
+                <div className="flex h-8 w-8 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
+                  <Icon name="pin" size={16} className="sm:hidden" />
+                  <Icon name="pin" size={22} className="hidden sm:block" />
                 </div>
                 <div>
-                  <div className="text-xs font-extrabold text-[#0f2942]">
-                    Our Location
+                  <div className="text-[0.65rem] sm:text-xs font-extrabold text-[#0f2942]">
+                    Location
                   </div>
-                  <div className="mt-0.5 text-[0.72rem] text-slate-500">
-                    Nyandiwa Town, Homa Bay County
+                  <div className="mt-0.5 text-[0.6rem] sm:text-[0.72rem] text-slate-500">
+                    Nyandiwa, Homa Bay
                   </div>
                 </div>
               </div>
 
               {/* Item 3: Our Departments */}
-              <div className="flex items-center gap-3.5 lg:px-6">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
-                  <Icon name="stethoscope" size={22} />
+              <div className="flex items-center gap-2 sm:gap-3.5 lg:px-6">
+                <div className="flex h-8 w-8 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
+                  <Icon name="stethoscope" size={16} className="sm:hidden" />
+                  <Icon name="stethoscope" size={22} className="hidden sm:block" />
                 </div>
                 <div>
-                  <div className="text-xs font-extrabold text-[#0f2942]">
-                    Our Departments
+                  <div className="text-[0.65rem] sm:text-xs font-extrabold text-[#0f2942]">
+                    Departments
                   </div>
-                  <div className="mt-0.5 text-[0.72rem] text-slate-500">
-                    General, Specialist &amp; Diagnostic
+                  <div className="mt-0.5 text-[0.6rem] sm:text-[0.72rem] text-slate-500">
+                    General & Specialist
                   </div>
                 </div>
               </div>
 
               {/* Item 4: Contact Us */}
-              <div className="flex items-center gap-3.5 lg:pl-6">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
-                  <Icon name="phone" size={22} />
+              <div className="flex items-center gap-2 sm:gap-3.5 lg:pl-6">
+                <div className="flex h-8 w-8 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
+                  <Icon name="phone" size={16} className="sm:hidden" />
+                  <Icon name="phone" size={22} className="hidden sm:block" />
                 </div>
                 <div>
-                  <div className="text-xs font-extrabold text-[#0f2942]">
+                  <div className="text-[0.65rem] sm:text-xs font-extrabold text-[#0f2942]">
                     Contact Us
                   </div>
                   <a
                     href={tel}
-                    className="mt-0.5 block text-[0.75rem] font-semibold text-[#1c5598] hover:underline"
+                    className="mt-0.5 block text-[0.6rem] sm:text-[0.75rem] font-semibold text-[#1c5598] hover:underline"
                   >
-                    {content.contact.phoneE164} / {content.contact.phoneDisplay}
+                    {content.contact.phoneDisplay}
                   </a>
                 </div>
               </div>
@@ -249,19 +253,19 @@ export default async function HomePage() {
       {/* -------------------------------------------------------------
           4. Explore Our Medical Services (Reference Card Style with Overlapping Badge)
       -------------------------------------------------------------- */}
-      <section className="py-12 sm:py-16 bg-surface/50 border-t border-line/60" data-reveal>
+      <section className="py-8 sm:py-12 sm:py-16 bg-surface/50 border-t border-line/60" data-reveal>
         <div className="container-page">
           {/* Header Row */}
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-xl">
-              <div className="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-widest text-[#1877f2]">
+              <div className="flex items-center gap-2 text-[0.6rem] sm:text-[0.7rem] font-bold uppercase tracking-widest text-[#1877f2]">
                 <span className="h-0.5 w-5 bg-[#1877f2]" />
                 <span>OUR SERVICES</span>
               </div>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0f2942] sm:text-3xl">
+              <h2 className="mt-1.5 sm:mt-2 font-display text-lg sm:text-2xl font-bold tracking-tight text-[#0f2942] sm:text-3xl">
                 Explore Our Medical Services
               </h2>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+              <p className="mt-1 sm:mt-2 text-[0.68rem] sm:text-xs leading-relaxed text-slate-600 sm:text-sm">
                 We offer a wide range of healthcare services, delivered by experienced professionals using modern equipment and proven medical practices.
               </p>
             </div>
@@ -340,9 +344,9 @@ export default async function HomePage() {
       {/* -------------------------------------------------------------
           5. About Us Split Section: Hospital Facility Photo Left + Content Right
       -------------------------------------------------------------- */}
-      <section className="py-14 sm:py-20 bg-white border-t border-line/60" data-reveal>
+      <section className="py-8 sm:py-14 sm:py-20 bg-white border-t border-line/60" data-reveal>
         <div className="container-page">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="grid items-center gap-6 sm:gap-10 lg:grid-cols-12">
             {/* Left Hospital Image */}
             <div className="lg:col-span-5">
               <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl bg-brand-950 shadow-lg border border-line">
@@ -358,12 +362,12 @@ export default async function HomePage() {
 
             {/* Right About Copy + 4 Trust Badges */}
             <div className="lg:col-span-7">
-              <div className="flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-widest text-[#1877f2]">
+              <div className="flex items-center gap-2 text-[0.6rem] sm:text-[0.7rem] font-bold uppercase tracking-widest text-[#1877f2]">
                 <span className="h-0.5 w-5 bg-[#1877f2]" />
                 <span>ABOUT US</span>
               </div>
 
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0f2942] sm:text-3xl lg:text-4xl">
+              <h2 className="mt-1.5 sm:mt-2 font-display text-xl sm:text-2xl font-bold tracking-tight text-[#0f2942] sm:text-3xl lg:text-4xl">
                 Compassionate Healthcare
                 <br />
                 You Can Rely On
@@ -374,45 +378,45 @@ export default async function HomePage() {
               </p>
 
               {/* 4 Horizontal Feature Badges */}
-              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:divide-x sm:divide-slate-200/80 rounded-xl border border-slate-200/70 bg-[#f8fbfd] p-4">
-                <div className="flex items-center gap-2.5 sm:pr-2">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
+              <div className="mt-4 sm:mt-6 grid grid-cols-2 gap-2 sm:gap-3 sm:grid-cols-4 sm:divide-x sm:divide-slate-200/80 rounded-lg sm:rounded-xl border border-slate-200/70 bg-[#f8fbfd] p-2.5 sm:p-4">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 sm:pr-2">
+                  <div className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
                     <Icon name="shield-check" size={16} />
                   </div>
-                  <div className="text-[0.7rem] font-bold leading-tight text-[#0f2942]">
+                  <div className="text-[0.58rem] sm:text-[0.7rem] font-bold leading-tight text-[#0f2942]">
                     Modern
                     <br />
                     Facilities
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2.5 sm:px-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 sm:px-3">
+                  <div className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
                     <Icon name="users" size={16} />
                   </div>
-                  <div className="text-[0.7rem] font-bold leading-tight text-[#0f2942]">
+                  <div className="text-[0.58rem] sm:text-[0.7rem] font-bold leading-tight text-[#0f2942]">
                     Skilled
                     <br />
                     Professionals
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2.5 sm:px-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 sm:px-3">
+                  <div className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
                     <Icon name="heart-pulse" size={16} />
                   </div>
-                  <div className="text-[0.7rem] font-bold leading-tight text-[#0f2942]">
+                  <div className="text-[0.58rem] sm:text-[0.7rem] font-bold leading-tight text-[#0f2942]">
                     Patient-Centred
                     <br />
                     Approach
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2.5 sm:pl-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 sm:pl-3">
+                  <div className="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
                     <Icon name="hand-heart" size={16} />
                   </div>
-                  <div className="text-[0.7rem] font-bold leading-tight text-[#0f2942]">
+                  <div className="text-[0.58rem] sm:text-[0.7rem] font-bold leading-tight text-[#0f2942]">
                     Affordable
                     <br />
                     Care
@@ -437,7 +441,7 @@ export default async function HomePage() {
       {/* -------------------------------------------------------------
           6. Why Choose Us Strip: "Your Health. Our Priority."
       -------------------------------------------------------------- */}
-      <section className="py-12 sm:py-16 bg-cream border-t border-line/60" data-reveal>
+      <section className="py-8 sm:py-12 sm:py-16 bg-cream border-t border-line/60" data-reveal>
         <div className="container-page">
           <div className="mx-auto max-w-xl text-center">
             <div className="inline-flex items-center justify-center gap-2 text-[0.7rem] font-bold uppercase tracking-widest text-[#1877f2]">
@@ -445,53 +449,53 @@ export default async function HomePage() {
               <span>WHY CHOOSE US</span>
               <span className="h-0.5 w-5 bg-[#1877f2]" />
             </div>
-            <h2 className="mt-2 font-display text-2xl font-bold text-[#0f2942] sm:text-3xl">
+            <h2 className="mt-1.5 sm:mt-2 font-display text-lg sm:text-2xl font-bold text-[#0f2942] sm:text-3xl">
               Your Health. Our Priority.
             </h2>
-            <p className="mt-1.5 text-xs text-slate-600 sm:text-sm">
+            <p className="mt-1 sm:mt-1.5 text-[0.68rem] sm:text-xs text-slate-600 sm:text-sm">
               We are dedicated to providing safe, reliable and compassionate care in a modern and welcoming environment.
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-slate-200/80">
-            <div className="flex items-center justify-center gap-3.5 px-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
+          <div className="mt-5 sm:mt-8 grid grid-cols-2 gap-3 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-slate-200/80">
+            <div className="flex items-center justify-center gap-2 sm:gap-3.5 px-2 sm:px-4">
+              <div className="flex h-8 w-8 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
                 <Icon name="users" size={20} />
               </div>
-              <div className="text-xs font-extrabold leading-tight text-[#0f2942]">
+              <div className="text-[0.62rem] sm:text-xs font-extrabold leading-tight text-[#0f2942]">
                 Experienced
                 <br />
                 Medical Team
               </div>
             </div>
 
-            <div className="flex items-center justify-center gap-3.5 px-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
+            <div className="flex items-center justify-center gap-2 sm:gap-3.5 px-2 sm:px-4">
+              <div className="flex h-8 w-8 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
                 <Icon name="shield-check" size={20} />
               </div>
-              <div className="text-xs font-extrabold leading-tight text-[#0f2942]">
+              <div className="text-[0.62rem] sm:text-xs font-extrabold leading-tight text-[#0f2942]">
                 Modern
                 <br />
                 Facilities
               </div>
             </div>
 
-            <div className="flex items-center justify-center gap-3.5 px-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
+            <div className="flex items-center justify-center gap-2 sm:gap-3.5 px-2 sm:px-4">
+              <div className="flex h-8 w-8 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
                 <Icon name="heart-pulse" size={20} />
               </div>
-              <div className="text-xs font-extrabold leading-tight text-[#0f2942]">
+              <div className="text-[0.62rem] sm:text-xs font-extrabold leading-tight text-[#0f2942]">
                 Patient-Centred
                 <br />
                 Approach
               </div>
             </div>
 
-            <div className="flex items-center justify-center gap-3.5 px-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
+            <div className="flex items-center justify-center gap-2 sm:gap-3.5 px-2 sm:px-4">
+              <div className="flex h-8 w-8 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[#0b3b75]">
                 <Icon name="hand-heart" size={20} />
               </div>
-              <div className="text-xs font-extrabold leading-tight text-[#0f2942]">
+              <div className="text-[0.62rem] sm:text-xs font-extrabold leading-tight text-[#0f2942]">
                 Accessible &amp;
                 <br />
                 Affordable Care
@@ -506,17 +510,17 @@ export default async function HomePage() {
       -------------------------------------------------------------- */}
       <section className="pt-4">
         <div className="container-page">
-          <div className="rounded-t-3xl bg-gradient-to-r from-[#072954] via-[#0b3b75] to-[#072954] px-6 py-8 text-white shadow-xl sm:px-10 sm:py-10">
+          <div className="rounded-t-2xl sm:rounded-t-3xl bg-gradient-to-r from-[#072954] via-[#0b3b75] to-[#072954] px-4 py-5 sm:px-6 sm:py-8 text-white shadow-xl sm:px-10 sm:py-10">
             <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
               <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-sky-300 border border-white/15">
+                <div className="flex h-9 w-9 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-lg sm:rounded-xl bg-white/10 text-sky-300 border border-white/15">
                   <Icon name="clock" size={24} />
                 </div>
                 <div>
                   <div className="text-[0.65rem] font-bold uppercase tracking-widest text-sky-300">
                     READY TO TAKE THE NEXT STEP?
                   </div>
-                  <h2 className="mt-0.5 font-display text-xl font-bold text-white sm:text-2xl">
+                  <h2 className="mt-0.5 font-display text-base sm:text-xl font-bold text-white sm:text-2xl">
                     Book Your Appointment Today
                   </h2>
                   <p className="mt-0.5 text-xs text-slate-200">

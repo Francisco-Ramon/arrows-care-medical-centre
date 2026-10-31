@@ -956,7 +956,7 @@ export const hospital: HospitalContent = {
     phoneDisplay: "0713 998587",
     phoneE164: "+254713998587",
     whatsappEnabled: true,
-    email: "arrowscaremedicalcenter@gmail.com",
+    email: "info@arrowscaremedical.co.ke",
     departmentEmails: [
       { label: "Management", email: "management@arrowscaremedical.co.ke" },
       { label: "General Info", email: "info@arrowscaremedical.co.ke" },

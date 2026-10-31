@@ -20,7 +20,7 @@ const initialForm: FormState = {
 };
 
 const HOSPITAL_WHATSAPP_NUMBER = "254722773838";
-const HOSPITAL_EMAIL = "arrowscaremedicalcenter@gmail.com";
+const HOSPITAL_EMAIL = "info@arrowscaremedical.co.ke";
 
 function buildWhatsAppUrl(data: FormState): string {
   const lines = [

@@ -108,15 +108,38 @@ export function SiteFooter({
                 </a>
               </div>
 
-              {/* Email */}
-              <div className="pt-1">
-                <a
-                  href={mailHref}
-                  className="inline-flex items-center gap-2 text-xs text-white/90 hover:text-white break-all transition-colors"
-                >
-                  <Icon name="mail" size={14} className="shrink-0 text-white/80" />
-                  <span>{contact.email}</span>
-                </a>
+              {/* Email & Department Emails */}
+              <div className="space-y-1.5 pt-1 text-xs">
+                <div>
+                  <a
+                    href={mailHref}
+                    className="inline-flex items-center gap-2 text-white/90 hover:text-white break-all transition-colors font-medium"
+                  >
+                    <Icon name="mail" size={14} className="shrink-0 text-white/80" />
+                    <span>{contact.email}</span>
+                  </a>
+                </div>
+
+                {contact.departmentEmails && contact.departmentEmails.length > 0 && (
+                  <div className="pt-2 border-t border-white/10 space-y-1">
+                    <div className="text-[0.68rem] font-bold uppercase tracking-wider text-sky-300">
+                      Department Emails:
+                    </div>
+                    <div className="grid grid-cols-1 gap-1">
+                      {contact.departmentEmails.map((dept) => (
+                        <div key={dept.email} className="flex items-center justify-between text-[0.68rem] text-white/80 gap-2">
+                          <span className="text-white/60 shrink-0">{dept.label}:</span>
+                          <a
+                            href={`mailto:${dept.email}`}
+                            className="text-white/90 hover:text-sky-300 truncate font-mono"
+                          >
+                            {dept.email}
+                          </a>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Location & Postal */}

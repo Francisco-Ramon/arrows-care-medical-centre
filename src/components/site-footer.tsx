@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import type { ContactInfo, Service } from "@/content/types";
 import { Icon } from "./icons";
 
@@ -25,6 +25,8 @@ export function SiteFooter({
 }: FooterProps) {
   const router = useRouter();
   const tapsRef = useRef<number[]>([]);
+  const [showEmailsDropdown, setShowEmailsDropdown] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const handleAdminTap = () => {
     const now = Date.now();
@@ -108,8 +110,8 @@ export function SiteFooter({
                 </a>
               </div>
 
-              {/* Email & Department Emails */}
-              <div className="space-y-1.5 pt-1 text-xs">
+              {/* Primary Email & Interactive Department Dropdown Popover */}
+              <div className="space-y-2 pt-1 text-xs">
                 <div>
                   <a
                     href={mailHref}
@@ -121,23 +123,55 @@ export function SiteFooter({
                 </div>
 
                 {contact.departmentEmails && contact.departmentEmails.length > 0 && (
-                  <div className="pt-2 border-t border-white/10 space-y-1">
-                    <div className="text-[0.68rem] font-bold uppercase tracking-wider text-sky-300">
-                      Department Emails:
-                    </div>
-                    <div className="grid grid-cols-1 gap-1">
-                      {contact.departmentEmails.map((dept) => (
-                        <div key={dept.email} className="flex items-center justify-between text-[0.68rem] text-white/80 gap-2">
-                          <span className="text-white/60 shrink-0">{dept.label}:</span>
-                          <a
-                            href={`mailto:${dept.email}`}
-                            className="text-white/90 hover:text-sky-300 truncate font-mono"
+                  <div className="relative" ref={dropdownRef}>
+                    <button
+                      type="button"
+                      onClick={() => setShowEmailsDropdown((prev) => !prev)}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[0.7rem] font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20 hover:border-white/30"
+                      aria-expanded={showEmailsDropdown}
+                    >
+                      <Icon name="mail" size={12} className="text-sky-300" />
+                      <span>Department Directory ({contact.departmentEmails.length})</span>
+                      <span className={`text-[0.65rem] transition-transform duration-200 ${showEmailsDropdown ? "rotate-180" : ""}`}>
+                        ▾
+                      </span>
+                    </button>
+
+                    {/* Popover Card */}
+                    {showEmailsDropdown && (
+                      <div className="absolute left-0 bottom-full mb-2 z-50 w-72 sm:w-80 rounded-xl border border-slate-200/20 bg-[#191c64] p-3 text-white shadow-2xl backdrop-blur-md ring-1 ring-black/20">
+                        <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-2">
+                          <span className="text-[0.7rem] font-bold uppercase tracking-wider text-sky-300">
+                            Department Emails
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setShowEmailsDropdown(false)}
+                            className="text-white/60 hover:text-white text-xs px-1"
                           >
-                            {dept.email}
-                          </a>
+                            ✕
+                          </button>
                         </div>
-                      ))}
-                    </div>
+                        <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
+                          {contact.departmentEmails.map((dept) => (
+                            <div
+                              key={dept.email}
+                              className="flex items-center justify-between gap-2 rounded-lg bg-white/5 p-2 transition-colors hover:bg-white/10"
+                            >
+                              <span className="text-[0.68rem] font-semibold text-white/90">
+                                {dept.label}
+                              </span>
+                              <a
+                                href={`mailto:${dept.email}`}
+                                className="text-[0.68rem] text-sky-300 hover:text-white hover:underline truncate font-mono text-right"
+                              >
+                                {dept.email}
+                              </a>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

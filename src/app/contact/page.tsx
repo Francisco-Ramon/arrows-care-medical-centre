@@ -112,6 +112,36 @@ export default async function ContactPage() {
                 </div>
               </div>
 
+              {/* Department Emails */}
+              {content.contact.departmentEmails && content.contact.departmentEmails.length > 0 && (
+                <div className="card p-4 sm:p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0b3b75] text-white">
+                      <Icon name="mail" size={22} />
+                    </div>
+                    <div className="flex-1">
+                      <h2 className="text-sm font-bold tracking-wider text-[#0b3b75] uppercase">
+                        Department Emails
+                      </h2>
+                      <p className="mt-1 text-xs text-muted">Direct email for each department</p>
+                      <div className="mt-3 space-y-2">
+                        {content.contact.departmentEmails.map((dept) => (
+                          <div key={dept.email} className="flex items-center justify-between gap-2 border-b border-line/50 pb-2 last:border-0 last:pb-0">
+                            <span className="text-[0.68rem] font-semibold text-[#0f2942] shrink-0">{dept.label}</span>
+                            <a
+                              href={`mailto:${dept.email}`}
+                              className="text-[0.65rem] sm:text-xs font-medium text-[#1877f2] hover:underline truncate text-right"
+                            >
+                              {dept.email}
+                            </a>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               <div className="card p-4 sm:p-6">
                 <div className="flex items-start gap-4">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#1877f2] text-white">

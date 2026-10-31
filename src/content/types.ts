@@ -102,11 +102,17 @@ export interface SocialLink {
   url: string;
 }
 
+export interface DepartmentEmail {
+  label: string;
+  email: string;
+}
+
 export interface ContactInfo {
   phoneDisplay: string;
   phoneE164: string;
   whatsappEnabled: boolean;
   email: string;
+  departmentEmails?: DepartmentEmail[];
   postalAddress: string;
   physicalAddress: string | null;
   mapEmbedUrl: string | null;

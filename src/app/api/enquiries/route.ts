@@ -67,21 +67,25 @@ export async function POST(req: Request) {
       status: "new",
     };
 
-    // Store in a local log file until Supabase is provisioned.
-    // In production, this goes directly into a protected Supabase table.
-    const logDir = path.join(process.cwd(), ".data");
-    await fs.mkdir(logDir, { recursive: true });
-    const logFile = path.join(logDir, "enquiries.json");
-
-    let current: unknown[] = [];
+    // Best-effort local file log for dev; on Cloudflare Workers (no persistent fs),
+    // log to Worker console and return 201 so WhatsApp/Email delivery proceeds cleanly.
     try {
-      const existing = await fs.readFile(logFile, "utf-8");
-      current = JSON.parse(existing);
+      const logDir = path.join(process.cwd(), ".data");
+      await fs.mkdir(logDir, { recursive: true });
+      const logFile = path.join(logDir, "enquiries.json");
+
+      let current: unknown[] = [];
+      try {
+        const existing = await fs.readFile(logFile, "utf-8");
+        current = JSON.parse(existing);
+      } catch {
+        current = [];
+      }
+      current.push(cleanEnquiry);
+      await fs.writeFile(logFile, JSON.stringify(current, null, 2), "utf-8");
     } catch {
-      current = [];
+      console.info("Enquiry received (no persistent filesystem):", cleanEnquiry.id);
     }
-    current.push(cleanEnquiry);
-    await fs.writeFile(logFile, JSON.stringify(current, null, 2), "utf-8");
 
     return NextResponse.json({ success: true, id: cleanEnquiry.id }, { status: 201 });
   } catch (err) {
